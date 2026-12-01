@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cardápio de Natal · Léo Cozinha Artesanal</title>
+<meta name="description" content="Cardápio de Natal da Léo Cozinha Artesanal: panetones caseiros, sobremesas, guirlandas e bolos. Monte seu pedido e envie pelo WhatsApp.">
+<meta name="theme-color" content="#A10107">
+<meta property="og:title" content="Cardápio de Natal · Léo Cozinha Artesanal">
+<meta property="og:description" content="Monte seu pedido de Natal e envie pelo WhatsApp.">
+<meta property="og:image" content="assets/img/panetone-tradicional.webp">
+<link rel="icon" href="assets/img/logo.webp">
+<link rel="preload" href="assets/fonts/berkshire-swash.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face {
+    font-family: "Berkshire Swash";
+    src: url("assets/fonts/berkshire-swash.woff2") format("woff2");
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Halimun";
+    src: url("assets/fonts/halimun-subset.ttf") format("truetype");
+    font-display: swap;
+  }
+  :root {
+    --red: #A10107;
+    --red-deep: #7F0005;
+    --red-card: #8E0006;
+    --gold: #FDBF6F;
+    --white: #FFFFFF;
+    --white-soft: rgba(255,255,255,.82);
+    --line: rgba(253,191,111,.35);
+    --radius: 18px;
+    --font: "Berkshire Swash", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+  body {
+    margin: 0; background: var(--red); color: var(--white);
+    font-family: var(--font); font-size: 17px; line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 96px;
+  }
+  img { max-width: 100%; display: block; }
+  button, input, textarea, select { font: inherit; color: inherit; }
+  .gold { color: var(--gold); }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    position: relative; overflow: hidden; text-align: center;
+    padding: max(120px, 29vw) 16px 40px;
+  }
+  .hero__festao {
+    position: absolute; inset: 0 0 auto 0; width: 100%; height: auto;
+    pointer-events: none; z-index: 0;
+    -webkit-mask-image: linear-gradient(#000 60%, transparent 100%);
+            mask-image: linear-gradient(#000 60%, transparent 100%);
+  }
+  .hero__content { position: relative; z-index: 1; max-width: 620px; margin: 0 auto; }
+  .hero__logo { width: clamp(170px, 42vw, 280px); margin: 0 auto 6px; filter: drop-shadow(0 4px 12px rgba(0,0,0,.25)); }
+  .hero__kicker { font-family: "Halimun", var(--font); font-size: clamp(34px, 9vw, 56px); line-height: 1.2; margin: 18px 0 0; color: var(--gold); }
+  .hero__title { font-size: clamp(64px, 19vw, 120px); line-height: 1; margin: 0 0 8px; text-shadow: 0 4px 16px rgba(0,0,0,.25); }
+  .hero__tree { width: clamp(110px, 28vw, 170px); margin: 6px auto 18px; }
+  .hero__chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 22px; }
+  .chip-info {
+    border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px;
+    font-size: 15px; background: rgba(0,0,0,.12);
+  }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    border: 0; border-radius: 999px; padding: 14px 26px; cursor: pointer;
+    background: var(--gold); color: var(--red-deep); font-size: 19px;
+    text-decoration: none; transition: transform .15s ease, filter .15s ease;
+  }
+  .btn:hover { filter: brightness(1.05); }
+  .btn:active { transform: scale(.97); }
+  .btn--ghost { background: transparent; color: var(--white); border: 1px solid var(--line); }
+  .btn--block { width: 100%; }
+  .btn[disabled] { opacity: .5; cursor: not-allowed; }
+
+  /* ---------- NAV ---------- */
+  .nav {
+    position: sticky; top: 0; z-index: 20; background: var(--red-deep);
+    border-bottom: 1px solid var(--line); box-shadow: 0 6px 18px rgba(0,0,0,.18);
+  }
+  .nav__inner {
+    display: flex; gap: 8px; overflow-x: auto; padding: 10px 16px; max-width: 1120px; margin: 0 auto;
+    scrollbar-width: none;
+  }
+  .nav__inner::-webkit-scrollbar { display: none; }
+  .nav__inner > :first-child { margin-left: auto; }
+  .nav__inner > :last-child { margin-right: auto; }
+  .nav a {
+    flex: 0 0 auto; color: var(--white); text-decoration: none; font-size: 16px;
+    padding: 7px 14px; border-radius: 999px; border: 1px solid transparent; white-space: nowrap;
+  }
+  .nav a.is-active { border-color: var(--gold); color: var(--gold); }
+
+  /* ---------- SECTIONS ---------- */
+  main { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+  section { padding: 44px 0 8px; }
+  .sec-title {
+    display: flex; align-items: center; justify-content: center; gap: 14px;
+    font-size: clamp(30px, 7vw, 44px); font-weight: 400; margin: 0 0 6px; text-align: center; line-height: 1.15;
+  }
+  .sec-title::before, .sec-title::after { content: "★"; color: var(--gold); font-size: .6em; }
+  .sec-sub { text-align: center; color: var(--white-soft); margin: 0 auto 26px; max-width: 560px; }
+  .grid { display: grid; gap: 18px; grid-template-columns: 1fr; }
+  @media (min-width: 700px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1020px) { .grid--3 { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 700px) {
+    .gallery { aspect-ratio: 1 / 1; }
+    .grid--single { grid-template-columns: 1fr; }
+    .grid--single .card { flex-direction: row; }
+    .grid--single .gallery { flex: 0 0 46%; aspect-ratio: auto; min-height: 460px; }
+    .grid--single .card__body { padding: 26px; }
+  }
+
+  /* ---------- CARD ---------- */
+  .card {
+    background: var(--red-card); border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden; display: flex; flex-direction: column;
+    box-shadow: 0 10px 28px rgba(0,0,0,.18);
+  }
+  .gallery { position: relative; aspect-ratio: 4 / 5; background: var(--red-deep); }
+  .gallery__track {
+    display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  }
+  .gallery__track::-webkit-scrollbar { display: none; }
+  .gallery__track img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start; }
+  .gallery__dots { position: absolute; bottom: 10px; left: 0; right: 0; display: flex; gap: 6px; justify-content: center; }
+  .gallery__dots span { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.5); transition: background .2s, transform .2s; }
+  .gallery__dots span.on { background: var(--gold); transform: scale(1.2); }
+  .badge {
+    position: absolute; top: 12px; left: 12px; background: var(--red-deep); color: var(--gold);
+    border: 1px solid var(--gold); border-radius: 999px; padding: 3px 12px; font-size: 14px;
+  }
+  .card__body { padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+  .card__name { font-size: 25px; font-weight: 400; margin: 0; line-height: 1.15; }
+  .card__desc { margin: -6px 0 0; color: var(--white-soft); }
+  .card__meta { margin: 0; font-size: 15px; color: var(--gold); }
+  .opt-label { font-size: 15px; color: var(--white-soft); margin: 0 0 6px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill { position: relative; }
+  .pill input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .pill span {
+    display: block; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line);
+    font-size: 16px; transition: background .15s, color .15s, border-color .15s;
+  }
+  .pill input:checked + span { background: var(--gold); color: var(--red-deep); border-color: var(--gold); }
+  .pill input:focus-visible + span { outline: 2px solid var(--white); outline-offset: 2px; }
+  .card__note { font-size: 14px; color: var(--white-soft); margin: 0; border-left: 2px solid var(--gold); padding-left: 10px; }
+  .card__foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 6px; flex-wrap: wrap; }
+  .price { font-size: 28px; color: var(--gold); line-height: 1; }
+  .price small { font-size: 15px; color: var(--white-soft); }
+  .buy { display: flex; align-items: center; gap: 10px; }
+  .stepper { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 999px; }
+  .stepper button {
+    width: 38px; height: 38px; border: 0; background: transparent; font-size: 22px; cursor: pointer; border-radius: 50%;
+  }
+  .stepper output { min-width: 26px; text-align: center; font-size: 18px; }
+  .add { padding: 11px 20px; font-size: 17px; }
+  .add.done { background: var(--white); }
+
+  /* ---------- INFO ---------- */
+  .info {
+    background: var(--red-deep); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 24px 20px; max-width: 760px; margin: 0 auto; text-align: center;
+  }
+  .info ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+  .info li strong { display: block; color: var(--gold); font-weight: 400; font-size: 18px; }
+  .footer { text-align: center; padding: 40px 16px 20px; }
+  .footer img { width: 190px; margin: 0 auto 8px; }
+  .footer p { color: var(--white-soft); margin: 0; font-size: 15px; }
+
+  /* ---------- CART BAR ---------- */
+  .cartbar {
+    position: fixed; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); z-index: 30;
+    transform: translate(-50%, 140%); transition: transform .3s ease;
+    width: min(560px, calc(100% - 24px));
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    background: var(--gold); color: var(--red-deep); border: 0; border-radius: 999px;
+    padding: 12px 14px 12px 22px; cursor: pointer; box-shadow: 0 12px 30px rgba(0,0,0,.35); font-size: 18px;
+  }
+  .cartbar.show { transform: translate(-50%, 0); }
+  .cartbar__count {
+    background: var(--red-deep); color: var(--gold); border-radius: 999px; padding: 6px 14px; font-size: 16px;
+  }
+  .cartbar.bump { animation: bump .35s ease; }
+  @keyframes bump { 50% { transform: translate(-50%, 0) scale(1.04); } }
+
+  /* ---------- SHEET ---------- */
+  .sheet-bg { position: fixed; inset: 0; background: rgba(30,0,2,.6); z-index: 40; opacity: 0; pointer-events: none; transition: opacity .25s; }
+  .sheet-bg.open { opacity: 1; pointer-events: auto; }
+  .sheet {
+    position: fixed; z-index: 41; left: 0; right: 0; bottom: 0; margin: 0 auto;
+    width: min(620px, 100%); max-height: 92vh; overflow-y: auto; overscroll-behavior: contain;
+    background: var(--red); border: 1px solid var(--line); border-bottom: 0;
+    border-radius: 24px 24px 0 0; padding: 10px 18px calc(24px + env(safe-area-inset-bottom));
+    transform: translateY(105%); visibility: hidden; transition: transform .3s ease, visibility 0s linear .3s;
+  }
+  .sheet.open { transform: translateY(0); visibility: visible; transition: transform .3s ease; }
+  .sheet__grab { width: 46px; height: 5px; border-radius: 9px; background: var(--line); margin: 4px auto 12px; }
+  .sheet__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .sheet__head h2 { margin: 0; font-weight: 400; font-size: 30px; }
+  .x { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: transparent; cursor: pointer; font-size: 20px; }
+  .lines { list-style: none; margin: 14px 0; padding: 0; display: grid; gap: 10px; }
+  .line { display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; align-items: center; background: var(--red-card); border: 1px solid var(--line); border-radius: 14px; padding: 10px; }
+  .line img { width: 56px; height: 56px; object-fit: cover; border-radius: 10px; }
+  .line__name { margin: 0; font-size: 17px; line-height: 1.2; }
+  .line__opts { margin: 2px 0 0; font-size: 14px; color: var(--white-soft); }
+  .line__price { font-size: 16px; color: var(--gold); margin-top: 4px; }
+  .line__right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+  .line .stepper button { width: 32px; height: 32px; font-size: 18px; }
+  .empty { text-align: center; color: var(--white-soft); padding: 26px 0; }
+  .totals { border-top: 1px dashed var(--line); padding-top: 12px; display: grid; gap: 4px; }
+  .totals div { display: flex; justify-content: space-between; }
+  .totals .big { font-size: 24px; color: var(--gold); }
+  .totals small { color: var(--white-soft); font-size: 14px; }
+  .form { display: grid; gap: 14px; margin-top: 18px; }
+  .form h3 { margin: 8px 0 0; font-weight: 400; font-size: 22px; }
+  .field label { display: block; font-size: 15px; color: var(--white-soft); margin-bottom: 6px; }
+  .field input, .field textarea {
+    width: 100%; background: var(--red-deep); border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 14px; font-size: 17px; color: var(--white);
+  }
+  .field input::placeholder, .field textarea::placeholder { color: rgba(255,255,255,.45); }
+  .field input:focus, .field textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+  .field input[type="date"], .field input[type="time"] { color-scheme: dark; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .alert { background: var(--red-deep); border: 1px solid var(--gold); border-radius: 12px; padding: 10px 14px; font-size: 15px; }
+  .alert[hidden] { display: none; }
+  .err { color: var(--gold); font-size: 15px; min-height: 1em; margin: 0; text-align: center; }
+  .wa-ico { width: 22px; height: 22px; }
+
+  .toast {
+    position: fixed; top: 16px; left: 50%; transform: translate(-50%, calc(-100% - 40px)); z-index: 50;
+    background: var(--white); color: var(--red-deep); border-radius: 999px; padding: 10px 20px;
+    box-shadow: 0 10px 24px rgba(0,0,0,.3); transition: transform .3s ease; font-size: 16px; white-space: nowrap;
+  }
+  .toast.show { transform: translate(-50%, 0); }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<header class="hero" id="topo">
+  <img class="hero__festao" src="assets/img/festao.webp" alt="" aria-hidden="true">
+  <div class="hero__content">
+    <img class="hero__logo" src="assets/img/logo.webp" alt="Léo Cozinha Artesanal">
+    <p class="hero__kicker">Cardápio de</p>
+    <h1 class="hero__title">Natal</h1>
+    <img class="hero__tree" src="assets/img/arvore-dourada.webp" alt="" aria-hidden="true">
+    <div class="hero__chips">
+      <span class="chip-info">Encomendas até <span class="gold">16/12</span></span>
+      <span class="chip-info">Sinal de <span class="gold">50%</span></span>
+      <span class="chip-info">Retiradas dia 24/12 até <span class="gold">19h</span></span>
+    </div>
+    <a class="btn" href="#panetones">Montar meu pedido</a>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Categorias">
+  <div class="nav__inner" id="nav"></div>
+</nav>
+
+<main id="menu"></main>
+
+<section id="atencao" style="padding:44px 16px 8px">
+  <h2 class="sec-title">Atenção</h2>
+  <div class="info">
+    <ul>
+      <li><strong>Sinal</strong>Para realização das encomendas, pedimos 50% do valor.</li>
+      <li><strong>Entregas</strong>Não realizaremos entregas de bolos confeitados, nem das guirlandas doces.</li>
+      <li><strong>Bolos confeitados</strong>Valores dos bolos devem ser consultados através do nosso atendimento.</li>
+      <li><strong>Retiradas no dia 24/12</strong>Devem ser feitas até as 19 hrs (máximo).</li>
+      <li><strong>Prazo de encomendas</strong>Até o dia 16/12.</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="footer">
+  <img src="assets/img/logo-p14.webp" alt="Léo Cozinha Artesanal">
+  <p>Feliz Natal!</p>
+</footer>
+
+<button class="cartbar" id="cartbar" type="button" aria-label="Ver meu pedido">
+  <span>Ver meu pedido · <strong id="cartbarTotal">R$ 0,00</strong></span>
+  <span class="cartbar__count" id="cartbarCount">0 itens</span>
+</button>
+
+<div class="sheet-bg" id="sheetBg"></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true">
+  <div class="sheet__grab"></div>
+  <div class="sheet__head">
+    <h2 id="sheetTitle">Meu pedido</h2>
+    <button class="x" id="closeSheet" type="button" aria-label="Fechar">✕</button>
+  </div>
+
+  <ul class="lines" id="lines"></ul>
+  <div class="totals" id="totals"></div>
+
+  <form class="form" id="form" novalidate>
+    <h3>Seus dados</h3>
+    <div class="field">
+      <label for="fNome">Seu nome</label>
+      <input id="fNome" name="nome" autocomplete="name" placeholder="Como podemos te chamar?" required>
+    </div>
+    <div class="field">
+      <label>Como você quer receber?</label>
+      <div class="pills" role="radiogroup">
+        <label class="pill"><input type="radio" name="receber" value="Retirada" checked><span>Retirada</span></label>
+        <label class="pill"><input type="radio" name="receber" value="Entrega"><span>Entrega</span></label>
+      </div>
+    </div>
+    <div class="alert" id="alertEntrega" hidden>
+      Bolos confeitados e guirlandas doces não são entregues. Esses itens vão ficar marcados para <strong class="gold">retirada</strong> no seu pedido.
+    </div>
+    <div class="field" id="wrapEndereco" hidden>
+      <label for="fEndereco">Endereço para entrega</label>
+      <input id="fEndereco" name="endereco" autocomplete="street-address" placeholder="Rua, número, bairro e ponto de referência">
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="fData">Data</label>
+        <input id="fData" name="data" type="date" required>
+      </div>
+      <div class="field">
+        <label for="fHora">Horário</label>
+        <input id="fHora" name="hora" type="time">
+      </div>
+    </div>
+    <div class="alert" id="alert24" hidden>No dia 24/12 as retiradas devem ser feitas até as 19h (máximo).</div>
+    <div class="field">
+      <label for="fObs">Observações (opcional)</label>
+      <textarea id="fObs" name="obs" rows="3" placeholder="Algum detalhe sobre o pedido?"></textarea>
+    </div>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn btn--block" type="submit" id="sendBtn">
+      <svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.29A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41"/></svg>
+      Enviar pedido pelo WhatsApp
+    </button>
+  </form>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =========================================================
+   CONFIGURAÇÃO — troque pelo WhatsApp da Léo (com 55 + DDD)
+   Ex.: "5588999999999". Se ficar vazio, o WhatsApp abre e
+   o cliente escolhe o contato.
+   ========================================================= */
+const WHATSAPP_NUMERO = "";
+
+const IMG = (n) => `assets/img/${n}.webp`;
+const brl = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+/* ---------- CARDÁPIO (fiel ao PDF) ---------- */
+const MENU = [
+  {
+    id: "panetones", nav: "Panetones", title: "Panetones Caseiros",
+    sub: "Caseiros, livres de conservantes e melhoradores. Caso não sejam consumidos logo após a compra, recomendamos guardar na geladeira ou em local fresco.",
+    items: [
+      {
+        id: "pan-trad", name: "Panetone Tradicional", desc: "Com gotas de chocolate",
+        photos: ["panetone-tradicional"],
+        options: [
+          { key: "tam", label: "Tamanho", choices: ["100 g", "500 g"] },
+          { key: "emb", label: "Embalagem", choices: ["Saquinho", "Caixa personalizada"] },
+        ],
+        prices: { "100 g|Saquinho": 9.99, "100 g|Caixa personalizada": 14.99, "500 g|Saquinho": 34.99, "500 g|Caixa personalizada": 41.99 },
+        priceKeys: ["tam", "emb"],
+      },
+      {
+        id: "pan-truf", name: "Panetone Trufado", desc: "Monte seu panetone com o recheio que preferir",
+        photos: ["panetone-trufado-1", "panetone-trufado-2"],
+        options: [
+          { key: "tam", label: "Tamanho", choices: ["100 g", "500 g"] },
+          { key: "emb", label: "Embalagem", choices: ["Saquinho", "Caixa personalizada"] },
+          { key: "rec", label: "Recheio", choices: ["Ninho", "Brigadeiro", "Duo (brigadeiro e ninho)", "Prestígio", "Doce de leite"] },
+        ],
+        prices: { "100 g|Saquinho": 12.99, "100 g|Caixa personalizada": 15.00, "500 g|Saquinho": 55.00, "500 g|Caixa personalizada": 70.00 },
+        priceKeys: ["tam", "emb"],
+        note: "Depois de trufados, os de 100 g ficam com aproximadamente 250 g e os de 500 g com aproximadamente 850 g.",
+      },
+    ],
+  },
+  {
+    id: "sobremesas", nav: "Sobremesas", title: "Sobremesas Natalinas",
+    sub: "R$ 60,00 o kg · embalagens de até 2 kg · servem de 15 a 20 porções de 100 g. Fazemos também com a sua travessa!",
+    items: [
+      {
+        id: "sobremesa", name: "Sobremesa Natalina", desc: "Escolha o sabor e o peso",
+        photos: ["pave-serenatas", "bombom-prestigio", "abacaxi-supremo", "bombom-uva", "sobremesa-kg-1", "sobremesa-kg-2"],
+        photoBy: { key: "sabor", map: { "Pavê com serenatas": 0, "Bombom de prestígio com brownie e ouro branco": 1, "Abacaxi supremo": 2, "Bombom de uva com brownie": 3 } },
+        badge: "R$ 60,00 o kg",
+        options: [
+          { key: "sabor", label: "Sabor", choices: ["Pavê com serenatas", "Bombom de prestígio com brownie e ouro branco", "Abacaxi supremo", "Bombom de uva com brownie"] },
+          { key: "peso", label: "Peso", choices: ["1 kg", "1,5 kg", "2 kg"] },
+          { key: "trav", label: "Embalagem", choices: ["Embalagem da Léo", "Na minha travessa"] },
+        ],
+        priceFn: (o) => 60 * parseFloat(o.peso.replace(",", ".")),
+      },
+    ],
+  },
+  {
+    id: "guirlandas", nav: "Guirlandas doces", title: "Guirlandas Natalinas",
+    sub: "Somente para retirada.",
+    items: [
+      {
+        id: "guir-brownie", name: "Guirlanda de Brownie", desc: "Brownie com brigadeiro, morangos, ouro branco e pitangas de doce de leite",
+        photos: ["guirlanda-brownie"], fixed: 90, noDelivery: true,
+      },
+      {
+        id: "guir-redvelvet", name: "Guirlanda Red Velvet", desc: "Red Velvet com ninho e frutas, recheada e coberta com ninho",
+        photos: ["guirlanda-red-velvet"], fixed: 90, noDelivery: true,
+      },
+    ],
+  },
+  {
+    id: "caseirinhos", nav: "Caseirinhos", title: "Caseirinhos Natalinos", sub: "",
+    items: [
+      { id: "tortinha", name: "Tortinha Natalina", desc: "Tamanho M", meta: "10 a 12 fatias", photos: ["tortinha-natalina"], fixed: 55 },
+      { id: "afogadinho", name: "Afogadinho Red Velvet", desc: "Tamanho M", meta: "10 a 12 fatias", photos: ["afogadinho-red-velvet"], fixed: 46 },
+    ],
+  },
+  {
+    id: "salgada", nav: "Guirlanda salgada", title: "Guirlanda Salgada", sub: "Feita com a massa dos pães caseiros · serve até 12 porções.",
+    items: [
+      {
+        id: "guir-salgada", name: "Guirlanda Salgada", desc: "Massa dos pães caseiros", meta: "Serve até 12 porções",
+        photos: ["guirlanda-salgada-1", "guirlanda-salgada-2"],
+        options: [{ key: "sabor", label: "Sabor", choices: ["Mista", "Calabresa e queijo", "Frango cremoso", "Carne de sol"] }],
+        prices: { "Mista": 36, "Calabresa e queijo": 40, "Frango cremoso": 46, "Carne de sol": 60 },
+        priceKeys: ["sabor"],
+      },
+    ],
+  },
+  {
+    id: "bolos", nav: "Bolos", title: "Bolos Confeitados", sub: "Inspirações · somente para retirada. Os valores das inspirações são consultados pelo nosso atendimento.",
+    grid3: true,
+    items: [
+      { id: "bolo-arvore", name: "Árvore Natalina", desc: "Tamanho único", meta: "Até 12 fatias", photos: ["bolo-arvore-natalina"], fixed: 95, noDelivery: true },
+      { id: "bolo-insp-1", name: "Bolo Inspiração 1", desc: "Consultar valores e tamanhos disponíveis", photos: ["bolo-inspiracao-1"], consult: true, noDelivery: true },
+      { id: "bolo-insp-2", name: "Bolo Inspiração 2", desc: "Consultar valores e tamanhos disponíveis", photos: ["bolo-inspiracao-2"], consult: true, noDelivery: true },
+      { id: "bolo-insp-3", name: "Bolo Inspiração 3", desc: "Consultar valores e tamanhos disponíveis", photos: ["bolo-inspiracao-3"], consult: true, noDelivery: true },
+    ],
+  },
+];
+
+const ITEMS = {};
+MENU.forEach((s) => s.items.forEach((it) => (ITEMS[it.id] = it)));
+
+function priceOf(item, sel) {
+  if (item.consult) return null;
+  if (item.fixed != null) return item.fixed;
+  if (item.priceFn) return item.priceFn(sel);
+  return item.prices[item.priceKeys.map((k) => sel[k]).join("|")];
+}
+
+/* ---------- RENDER ---------- */
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function renderMenu() {
+  $("#nav").innerHTML = MENU.map((s) => `<a href="#${s.id}" data-sec="${s.id}">${esc(s.nav)}</a>`).join("") + `<a href="#atencao" data-sec="atencao">Atenção</a>`;
+  $("#menu").innerHTML = MENU.map((s) => `
+    <section id="${s.id}">
+      <h2 class="sec-title">${esc(s.title)}</h2>
+      ${s.sub ? `<p class="sec-sub">${esc(s.sub)}</p>` : ""}
+      <div class="grid ${s.grid3 ? "grid--3" : ""} ${s.items.length === 1 ? "grid--single" : ""}">${s.items.map(cardHTML).join("")}</div>
+    </section>`).join("");
+  document.querySelectorAll(".card").forEach(bindCard);
+}
+
+function cardHTML(it) {
+  const photos = it.photos.map((p, i) => `<img src="${IMG(p)}" alt="${esc(it.name)}" loading="lazy" decoding="async">`).join("");
+  const dots = it.photos.length > 1 ? `<div class="gallery__dots">${it.photos.map((_, i) => `<span class="${i ? "" : "on"}"></span>`).join("")}</div>` : "";
+  const badge = it.badge ? `<span class="badge">${esc(it.badge)}</span>` : it.noDelivery ? `<span class="badge">Só retirada</span>` : "";
+  const opts = (it.options || []).map((o) => `
+    <div>
+      <p class="opt-label">${esc(o.label)}</p>
+      <div class="pills" role="radiogroup" aria-label="${esc(o.label)}">
+        ${o.choices.map((c, i) => `<label class="pill"><input type="radio" name="${it.id}-${o.key}" value="${esc(c)}" ${i ? "" : "checked"}><span>${esc(c)}</span></label>`).join("")}
+      </div>
+    </div>`).join("");
+  return `
+  <article class="card" data-id="${it.id}">
+    <div class="gallery">
+      <div class="gallery__track">${photos}</div>${dots}${badge}
+    </div>
+    <div class="card__body">
+      <h3 class="card__name">${esc(it.name)}</h3>
+      ${it.desc ? `<p class="card__desc">${esc(it.desc)}</p>` : ""}
+      ${it.meta ? `<p class="card__meta">${esc(it.meta)}</p>` : ""}
+      ${opts}
+      ${it.note ? `<p class="card__note">${esc(it.note)}</p>` : ""}
+      <div class="card__foot">
+        <div class="price" data-price></div>
+        <div class="buy">
+          <div class="stepper"><button type="button" data-q="-1" aria-label="Diminuir">−</button><output data-qty>1</output><button type="button" data-q="1" aria-label="Aumentar">+</button></div>
+          <button class="btn add" type="button" data-add>${it.consult ? "Consultar" : "Adicionar"}</button>
+        </div>
+      </div>
+    </div>
+  </article>`;
+}
+
+function readSel(card, it) {
+  const sel = {};
+  (it.options || []).forEach((o) => { sel[o.key] = card.querySelector(`input[name="${it.id}-${o.key}"]:checked`).value; });
+  return sel;
+}
+
+function bindCard(card) {
+  const it = ITEMS[card.dataset.id];
+  const track = $(".gallery__track", card);
+  const dots = card.querySelectorAll(".gallery__dots span");
+  let qty = 1;
+
+  const update = () => {
+    const sel = readSel(card, it);
+    const p = priceOf(it, sel);
+    $("[data-price]", card).innerHTML = p == null ? `<small>Valor a consultar</small>` : brl(p);
+    if (it.photoBy) {
+      const idx = it.photoBy.map[sel[it.photoBy.key]];
+      if (idx != null) track.scrollTo({ left: track.clientWidth * idx, behavior: "smooth" });
+    }
+  };
+  card.addEventListener("change", update);
+  card.querySelectorAll("[data-q]").forEach((b) => b.addEventListener("click", () => {
+    qty = Math.max(1, Math.min(50, qty + Number(b.dataset.q)));
+    $("[data-qty]", card).textContent = qty;
+  }));
+  track.addEventListener("scroll", () => {
+    const i = Math.round(track.scrollLeft / track.clientWidth);
+    dots.forEach((d, j) => d.classList.toggle("on", i === j));
+  }, { passive: true });
+  $("[data-add]", card).addEventListener("click", (e) => {
+    addToCart(it, readSel(card, it), qty);
+    const btn = e.currentTarget;
+    btn.classList.add("done"); btn.textContent = "Adicionado ✓";
+    setTimeout(() => { btn.classList.remove("done"); btn.textContent = it.consult ? "Consultar" : "Adicionar"; }, 1300);
+    qty = 1; $("[data-qty]", card).textContent = 1;
+  });
+  update();
+}
+
+/* ---------- CARRINHO ---------- */
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem("leo-natal-cart") || "[]").filter((l) => ITEMS[l.id]); } catch (_) { cart = []; }
+const save = () => { try { localStorage.setItem("leo-natal-cart", JSON.stringify(cart)); } catch (_) {} };
+
+function optsText(it, sel) {
+  return (it.options || []).map((o) => sel[o.key]).join(" · ");
+}
+function addToCart(it, sel, qty) {
+  const key = it.id + "|" + JSON.stringify(sel);
+  const ex = cart.find((l) => l.key === key);
+  if (ex) ex.qty += qty; else cart.push({ key, id: it.id, sel, qty });
+  save(); renderCart();
+  toast(`${it.name} adicionado ao pedido`);
+  const bar = $("#cartbar"); bar.classList.remove("bump"); void bar.offsetWidth; bar.classList.add("bump");
+}
+
+function totals() {
+  let total = 0, consult = 0, count = 0;
+  cart.forEach((l) => {
+    const p = priceOf(ITEMS[l.id], l.sel);
+    count += l.qty;
+    if (p == null) consult += l.qty; else total += p * l.qty;
+  });
+  return { total, consult, count };
+}
+
+function renderCart() {
+  const { total, consult, count } = totals();
+  $("#cartbar").classList.toggle("show", count > 0);
+  $("#cartbarTotal").textContent = brl(total) + (consult ? " +" : "");
+  $("#cartbarCount").textContent = `${count} ${count === 1 ? "item" : "itens"}`;
+
+  $("#lines").innerHTML = cart.length ? cart.map((l, i) => {
+    const it = ITEMS[l.id]; const p = priceOf(it, l.sel);
+    return `<li class="line">
+      <img src="${IMG(it.photos[it.photoBy ? (it.photoBy.map[l.sel[it.photoBy.key]] ?? 0) : 0])}" alt="">
+      <div>
+        <p class="line__name">${esc(it.name)}</p>
+        ${optsText(it, l.sel) ? `<p class="line__opts">${esc(optsText(it, l.sel))}</p>` : ""}
+        <div class="line__price">${p == null ? "Valor a consultar" : brl(p * l.qty)}</div>
+      </div>
+      <div class="line__right">
+        <div class="stepper"><button type="button" data-l="${i}" data-d="-1" aria-label="Diminuir">−</button><output>${l.qty}</output><button type="button" data-l="${i}" data-d="1" aria-label="Aumentar">+</button></div>
+      </div>
+    </li>`;
+  }).join("") : `<li class="empty">Seu pedido está vazio.<br>Escolha as delícias no cardápio!</li>`;
+
+  $("#totals").innerHTML = cart.length ? `
+    <div class="big"><span>Total</span><span>${brl(total)}</span></div>
+    ${consult ? `<small>+ ${consult} ${consult === 1 ? "item" : "itens"} com valor a consultar</small>` : ""}
+    <div><span>Sinal (50%)</span><span>${brl(total / 2)}</span></div>
+    <small>Para realização das encomendas, pedimos 50% do valor.</small>` : "";
+  $("#form").hidden = !cart.length;
+  checkEntrega();
+}
+
+$("#lines").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-l]"); if (!b) return;
+  const l = cart[+b.dataset.l]; l.qty += +b.dataset.d;
+  if (l.qty <= 0) cart.splice(+b.dataset.l, 1);
+  save(); renderCart();
+});
+
+/* ---------- SHEET ---------- */
+function openSheet(open) {
+  $("#sheet").classList.toggle("open", open);
+  $("#sheetBg").classList.toggle("open", open);
+  $("#sheet").setAttribute("aria-hidden", String(!open));
+  document.body.style.overflow = open ? "hidden" : "";
+  if (open) $("#closeSheet").focus();
+}
+$("#cartbar").addEventListener("click", () => openSheet(true));
+$("#closeSheet").addEventListener("click", () => openSheet(false));
+$("#sheetBg").addEventListener("click", () => openSheet(false));
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") openSheet(false); });
+
+/* ---------- FORM ---------- */
+const form = $("#form");
+const receber = () => form.querySelector('input[name="receber"]:checked').value;
+function checkEntrega() {
+  const ent = receber() === "Entrega";
+  $("#wrapEndereco").hidden = !ent;
+  $("#alertEntrega").hidden = !(ent && cart.some((l) => ITEMS[l.id].noDelivery));
+}
+function check24() {
+  const d = $("#fData").value, h = $("#fHora").value;
+  $("#alert24").hidden = !(d.slice(5) === "12-24");
+  if (d.slice(5) === "12-24" && h && h > "19:00") $("#alert24").innerHTML = "<strong class='gold'>Atenção:</strong> no dia 24/12 as retiradas devem ser feitas até as 19h (máximo).";
+}
+form.addEventListener("change", () => { checkEntrega(); check24(); });
+$("#fHora").addEventListener("input", check24);
+
+(function setMinDate() {
+  const t = new Date(); t.setMinutes(t.getMinutes() - t.getTimezoneOffset());
+  $("#fData").min = t.toISOString().slice(0, 10);
+})();
+
+function fmtDate(iso) { const [y, m, d] = iso.split("-"); return `${d}/${m}/${y}`; }
+
+function buildMessage(f) {
+  const { total, consult } = totals();
+  const ent = f.receber === "Entrega";
+  const L = [];
+  L.push("Olá, Léo! 🎄 Quero fazer uma encomenda do *Cardápio de Natal*:");
+  L.push("");
+  cart.forEach((l) => {
+    const it = ITEMS[l.id]; const p = priceOf(it, l.sel);
+    const o = optsText(it, l.sel);
+    let s = `• ${l.qty}x *${it.name}*` + (o ? ` (${o})` : "");
+    s += p == null ? " — valor a consultar" : ` — ${brl(p * l.qty)}`;
+    if (ent && it.noDelivery) s += " — _retirada_";
+    L.push(s);
+  });
+  L.push("");
+  L.push(`*Total:* ${brl(total)}` + (consult ? " + itens a consultar" : ""));
+  L.push(`*Sinal (50%):* ${brl(total / 2)}`);
+  L.push("");
+  L.push(`*Nome:* ${f.nome}`);
+  L.push(`*Recebimento:* ${f.receber}`);
+  if (ent) L.push(`*Endereço:* ${f.endereco}`);
+  L.push(`*Data:* ${fmtDate(f.data)}` + (f.hora ? ` às ${f.hora}` : ""));
+  if (f.obs) L.push(`*Observações:* ${f.obs}`);
+  return L.join("\n");
+}
+
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const f = {
+    nome: $("#fNome").value.trim(), receber: receber(), endereco: $("#fEndereco").value.trim(),
+    data: $("#fData").value, hora: $("#fHora").value, obs: $("#fObs").value.trim(),
+  };
+  const err = $("#err");
+  if (!cart.length) return (err.textContent = "Adicione pelo menos um item.");
+  if (!f.nome) { $("#fNome").focus(); return (err.textContent = "Informe seu nome."); }
+  if (f.receber === "Entrega" && !f.endereco) { $("#fEndereco").focus(); return (err.textContent = "Informe o endereço de entrega."); }
+  if (!f.data) { $("#fData").focus(); return (err.textContent = "Escolha a data."); }
+  err.textContent = "";
+  const url = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(buildMessage(f))}`;
+  window.open(url, "_blank", "noopener");
+});
+
+/* ---------- NAV ATIVA ---------- */
+function bindNav() {
+  const links = [...document.querySelectorAll("#nav a")];
+  const io = new IntersectionObserver((ents) => {
+    ents.forEach((en) => {
+      if (!en.isIntersecting) return;
+      links.forEach((a) => a.classList.toggle("is-active", a.dataset.sec === en.target.id));
+      const act = links.find((a) => a.dataset.sec === en.target.id);
+      if (act) act.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+    });
+  }, { rootMargin: "-40% 0px -55% 0px" });
+  [...MENU.map((s) => document.getElementById(s.id)), document.getElementById("atencao")].forEach((s) => io.observe(s));
+}
+
+let toastT;
+function toast(msg) {
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 1800);
+}
+
+renderMenu();
+renderCart();
+bindNav();
+</script>
+</body>
+</html>
