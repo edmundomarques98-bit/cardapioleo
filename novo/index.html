@@ -45,6 +45,20 @@ button,input,textarea{font:inherit;color:inherit}
 .nav__in::-webkit-scrollbar{display:none}
 .nav a{flex:0 0 auto;color:var(--branco);text-decoration:none;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;white-space:nowrap}
 .nav a.on{background:var(--areia);color:var(--vinho)}
+.nav__row{display:flex;align-items:center;gap:10px}
+.nav__row .nav__in{flex:1;min-width:0}
+.navcart{position:relative;flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--areia);color:var(--vinho);display:grid;place-items:center;cursor:pointer}
+.navcart:focus-visible{outline:2px solid var(--branco);outline-offset:3px}
+.navcart__ico{width:24px;height:24px}
+.navcart__n{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--vinho);color:var(--branco);border:2px solid var(--areia);font-size:11px;font-weight:700;line-height:16px;text-align:center}
+.navcart.pulse{animation:pulse .4s}
+@keyframes pulse{50%{transform:scale(1.15)}}
+.cartbar__t{display:flex;align-items:center;gap:10px;white-space:nowrap;min-width:0}
+.cartbar__n{white-space:nowrap}
+.cartbar .sm{display:none}
+@media(max-width:420px){.cartbar .lg{display:none}.cartbar .sm{display:inline}.cartbar{padding-left:16px;font-size:15px}.cartbar__t{gap:8px}}
+@media(max-width:340px){.cartbar__ico{display:none}}
+.cartbar__ico{width:22px;height:22px;flex:none}
 section{padding-top:52px}
 .sec-head{display:grid;gap:6px;margin-bottom:22px}
 @media(min-width:860px){.sec-head{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:end;gap:32px}}
@@ -166,7 +180,7 @@ section{padding-top:52px}
   </div>
 </header>
 
-<nav class="nav" aria-label="Categorias"><div class="wrap nav__in" id="nav"></div></nav>
+<nav class="nav" aria-label="Categorias"><div class="wrap nav__row"><div class="nav__in" id="nav"></div><button class="navcart" id="navCart" type="button" aria-label="Ver meu pedido"><svg class="navcart__ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.8 10h18.4l-1.9 9.3a1.6 1.6 0 0 1-1.6 1.2H6.3a1.6 1.6 0 0 1-1.6-1.2z"/><path d="M7.5 10 11 3.8M16.5 10 13 3.8"/><path d="M8.8 13.5v3.8M12 13.5v3.8M15.2 13.5v3.8"/></svg><span class="navcart__n" id="ncCount" hidden>0</span></button></div></nav>
 
 <main class="wrap" id="menu"></main>
 
@@ -192,7 +206,7 @@ section{padding-top:52px}
 </footer>
 
 <button class="cartbar" id="cartbar" type="button" aria-label="Ver meu pedido">
-  <span>Ver meu pedido · <strong id="cbTotal">R$ 0,00</strong></span>
+  <span class="cartbar__t"><svg class="cartbar__ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.8 10h18.4l-1.9 9.3a1.6 1.6 0 0 1-1.6 1.2H6.3a1.6 1.6 0 0 1-1.6-1.2z"/><path d="M7.5 10 11 3.8M16.5 10 13 3.8"/><path d="M8.8 13.5v3.8M12 13.5v3.8M15.2 13.5v3.8"/></svg><span><span class="lg">Ver meu pedido</span><span class="sm">Pedido</span> · <strong id="cbTotal">R$ 0,00</strong></span></span>
   <span class="cartbar__n" id="cbCount">0 itens</span>
 </button>
 
@@ -433,6 +447,9 @@ function renderCart() {
   $("#cartbar").classList.toggle("show", count > 0);
   $("#cbTotal").textContent = brl(total) + (consult ? " +" : "");
   $("#cbCount").textContent = `${count} ${count === 1 ? "item" : "itens"}`;
+  const nc = $("#ncCount"), prev = +nc.textContent; nc.textContent = count; nc.hidden = count === 0;
+  $("#navCart").setAttribute("aria-label", count ? `Ver meu pedido, ${count} ${count === 1 ? "item" : "itens"}` : "Ver meu pedido");
+  if (count > prev) { const b = $("#navCart"); b.classList.remove("pulse"); void b.offsetWidth; b.classList.add("pulse"); }
   $("#lines").innerHTML = cart.length ? cart.map((l, i) => {
     const it = ITEMS[l.id]; const p = priceOf(it, l.sel); const o = optsText(it, l.sel);
     const ph = it.photos[it.photoBy ? (it.photoBy.map[l.sel[it.photoBy.key]] ?? 0) : 0];
@@ -462,6 +479,7 @@ function openSheet(open) {
   if (open) $("#closeSheet").focus();
 }
 $("#cartbar").addEventListener("click", () => openSheet(true));
+$("#navCart").addEventListener("click", () => openSheet(true));
 $("#closeSheet").addEventListener("click", () => openSheet(false));
 $("#sheetBg").addEventListener("click", () => openSheet(false));
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") { if (!$("#confirmBg").hidden) $("#confirmBg").hidden = true; else openSheet(false); } });
