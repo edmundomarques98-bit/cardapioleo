@@ -55,7 +55,7 @@ section{padding-top:52px}
 @media(min-width:700px){.gallery{aspect-ratio:1/1}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid--1 .card{flex-direction:row}.grid--1 .gallery{flex:0 0 46%;aspect-ratio:auto;min-height:440px}.grid--1{grid-template-columns:minmax(0,1fr)}}
 @media(min-width:1020px){.grid--4{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .card{background:var(--areia);color:var(--vinho);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 12px 28px rgba(0,0,0,.22)}
-.gallery{position:relative;aspect-ratio:4/5;background:var(--vinho-esc)}
+.gallery{position:relative;aspect-ratio:4/5;background:var(--vinho-esc);overflow:hidden}
 .gallery__track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .gallery__track::-webkit-scrollbar{display:none}
 .gallery__track img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
@@ -76,6 +76,9 @@ section{padding-top:52px}
 .pill span{display:block;padding:8px 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--vinho) 35%,transparent);font-size:14px;font-weight:500;transition:background .15s,color .15s}
 .pill input:checked+span{background:var(--vinho);color:var(--branco);border-color:var(--vinho)}
 .pill input:focus-visible+span{outline:2px solid var(--vinho);outline-offset:2px}
+.card__list{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:15px}
+.card__list li{display:flex;gap:8px;align-items:baseline}
+.card__list li::before{content:"";flex:0 0 6px;height:6px;border-radius:50%;background:var(--caramelo);transform:translateY(-2px)}
 .card__note{font-size:13px;margin:0;border-left:3px solid var(--caramelo);padding-left:10px}
 .card__foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:8px;flex-wrap:wrap}
 .price{font-size:24px;font-weight:700;line-height:1;white-space:nowrap}
@@ -289,6 +292,17 @@ const MENU = [
       { id: "bolo-insp-2", name: "Bolo Inspiração 2", desc: "Consultar valores e tamanhos disponíveis", photos: ["bolo-inspiracao-2"], consult: true, noDelivery: true },
       { id: "bolo-insp-3", name: "Bolo Inspiração 3", desc: "Consultar valores e tamanhos disponíveis", photos: ["bolo-inspiracao-3"], consult: true, noDelivery: true },
     ] },
+  { id: "cestas", nav: "Cestas", title: "Cestas decorativas", sub: "", grid4: true,
+    items: [
+      { id: "cesta-especial", name: "Cesta Especial", photos: ["cesta-especial"], fixed: 120,
+        list: ["1 Afogadinho P", "1 pão misto M", "1 cappuccino", "1 iogurte", "Frutas", "3 salgados de forno"] },
+      { id: "cesta-super", name: "Cesta Super", photos: ["cesta-super"], fixed: 150,
+        list: ["1 afogadinho M (ou mine nakd)", "3 rosquinhas de coco", "3 salgados de forno", "1 pão misto G", "1 suco", "1 chocolate quente", "frutas"] },
+      { id: "cesta-suprema", name: "Cesta Suprema", photos: ["cesta-suprema"], fixed: 185,
+        list: ["1 pão sem recheio", "Bandeja de frios", "mine pães de leite", "pote de patê", "1 pão misto G", "1 cappuccino", "1 iogurte", "1 nakd", "1 suco", "Frutas"] },
+      { id: "cesta-100", name: "Cesta", photos: ["cesta-100"], fixed: 100,
+        list: ["1 afogadinho P", "1 pão sem recheio", "1 pão misto G", "1 cappuccino", "1 iogurte"] },
+    ] },
 ];
 
 const ITEMS = {};
@@ -330,6 +344,7 @@ function cardHTML(it) {
       <h3 class="card__name">${esc(it.name)}</h3>
       ${it.desc ? `<p class="card__desc">${esc(it.desc)}</p>` : ""}
       ${it.meta ? `<p class="card__meta">${esc(it.meta)}</p>` : ""}
+      ${it.list ? `<div><p class="opt-label">Vem na cesta</p><ul class="card__list">${it.list.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
       ${opts}
       ${it.note ? `<p class="card__note">${esc(it.note)}</p>` : ""}
       <div class="card__foot">
@@ -452,7 +467,7 @@ const fmtDate = (iso) => { const [y, m, d] = iso.split("-"); return `${d}/${m}/$
 
 function buildMessage(f) {
   const { total, consult } = totals(); const ent = f.receber === "Entrega"; const L = [];
-  L.push("Olá, Léo! Quero fazer uma encomenda do *Cardápio de Natal*:", "");
+  L.push("Olá, Léo! Quero fazer uma encomenda:", "");
   cart.forEach((l) => {
     const it = ITEMS[l.id]; const p = priceOf(it, l.sel); const o = optsText(it, l.sel);
     let s = `• ${l.qty}x *${it.name}*` + (o ? ` (${o})` : "");
