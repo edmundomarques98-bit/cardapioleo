@@ -1,8 +1,7 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Léo Cozinha Artesanal</title>
+<meta name="robots" content="noindex"><title>Léo Cozinha Artesanal</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#620C0F">
-<meta name="robots" content="noindex">
 <link rel="icon" href="assets/img/monograma.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -94,6 +93,8 @@ section{padding-top:52px}
 .dark .pill input:checked+span{background:var(--areia);color:var(--vinho);border-color:var(--areia)}
 .aviso{margin-top:56px;background:var(--caramelo);border-radius:22px;padding:clamp(22px,4vw,40px)}
 .aviso h2{margin:0 0 18px;font-size:clamp(24px,3.5vw,32px);letter-spacing:-.02em}
+.aviso__nota{margin:-8px 0 18px;font-size:15px;font-weight:600}
+.hero__btns{display:flex;flex-wrap:wrap;gap:10px}
 .aviso ul{list-style:none;margin:0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
 .aviso li{font-size:15px}
 .aviso strong{display:block;font-size:16px;margin-bottom:2px}
@@ -159,7 +160,7 @@ section{padding-top:52px}
         <li>Sinal de <b>50%</b></li>
         <li>Retiradas dia 24/12 até <b>19h</b></li>
       </ul>
-      <a class="btn" href="#panetones">Montar meu pedido</a>
+      <div class="hero__btns"><a class="btn" href="#panetones">Montar meu pedido</a><a class="btn btn--ghost" href="#cestas">Ver as cestas</a></div>
     </div>
   </div>
 </header>
@@ -170,7 +171,8 @@ section{padding-top:52px}
 
 <div class="wrap">
   <section class="aviso" id="atencao">
-    <h2>Antes de encomendar</h2>
+    <h2>Avisos das encomendas de Natal</h2>
+    <p class="aviso__nota">Esses avisos valem para o cardápio de Natal. Não valem para as cestas.</p>
     <ul>
       <li><strong>Sinal</strong>Para realização das encomendas, pedimos 50% do valor.</li>
       <li><strong>Entregas</strong>Não realizaremos entregas de bolos confeitados, nem das guirlandas doces.</li>
@@ -180,6 +182,8 @@ section{padding-top:52px}
     </ul>
   </section>
 </div>
+
+<div class="wrap" id="menu2"></div>
 
 <footer class="footer">
   <img src="assets/img/monograma.webp" alt="Léo Cozinha Artesanal" width="552" height="600">
@@ -298,16 +302,17 @@ const MENU = [
       { id: "cesta-especial", name: "Cesta Especial", photos: ["cesta-especial"], fixed: 120,
         list: ["1 Afogadinho P", "1 pão misto M", "1 cappuccino", "1 iogurte", "Frutas", "3 salgados de forno"] },
       { id: "cesta-super", name: "Cesta Super", photos: ["cesta-super"], fixed: 150,
-        list: ["1 afogadinho M (ou mine nakd)", "3 rosquinhas de coco", "3 salgados de forno", "1 pão misto G", "1 suco", "1 chocolate quente", "frutas"] },
+        list: ["1 afogadinho M (ou mini nakd)", "3 rosquinhas de coco", "3 salgados de forno", "1 pão misto G", "1 suco", "1 chocolate quente", "frutas"] },
       { id: "cesta-suprema", name: "Cesta Suprema", photos: ["cesta-suprema"], fixed: 185,
-        list: ["1 pão sem recheio", "Bandeja de frios", "mine pães de leite", "pote de patê", "1 pão misto G", "1 cappuccino", "1 iogurte", "1 nakd", "1 suco", "Frutas"] },
-      { id: "cesta-100", name: "Cesta", photos: ["cesta-100"], fixed: 100,
+        list: ["1 pão sem recheio", "Bandeja de frios", "mini pães de leite", "pote de patê", "1 pão misto G", "1 cappuccino", "1 iogurte", "1 nakd", "1 suco", "Frutas"] },
+      { id: "cesta-100", name: "Cesta Essencial", photos: ["cesta-100"], fixed: 100,
         list: ["1 afogadinho P", "1 pão sem recheio", "1 pão misto G", "1 cappuccino", "1 iogurte"] },
     ] },
 ];
 
 const ITEMS = {};
-MENU.forEach((s) => s.items.forEach((it) => (ITEMS[it.id] = it)));
+MENU.forEach((s) => s.items.forEach((it) => { it.natal = s.id !== "cestas"; ITEMS[it.id] = it; }));
+const NATAL = MENU.filter((s) => s.id !== "cestas"), EXTRA = MENU.filter((s) => s.id === "cestas");
 function priceOf(it, sel) {
   if (it.consult) return null;
   if (it.fixed != null) return it.fixed;
@@ -319,12 +324,15 @@ const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 function renderMenu() {
-  $("#nav").innerHTML = MENU.map((s) => `<a href="#${s.id}" data-sec="${s.id}">${esc(s.nav)}</a>`).join("") + `<a href="#atencao" data-sec="atencao">Antes de encomendar</a>`;
-  $("#menu").innerHTML = MENU.map((s) => `
+  const navA = (s) => `<a href="#${s.id}" data-sec="${s.id}">${esc(s.nav)}</a>`;
+  $("#nav").innerHTML = NATAL.map(navA).join("") + `<a href="#atencao" data-sec="atencao">Avisos de Natal</a>` + EXTRA.map(navA).join("");
+  const secHTML = (s) => `
     <section id="${s.id}">
       <div class="sec-head"><h2 class="sec-title">${esc(s.title)}</h2>${s.sub ? `<p class="sec-sub">${esc(s.sub)}</p>` : ""}</div>
       <div class="grid ${s.grid4 ? "grid--4" : ""} ${s.items.length === 1 ? "grid--1" : ""}">${s.items.map(cardHTML).join("")}</div>
-    </section>`).join("");
+    </section>`;
+  $("#menu").innerHTML = NATAL.map(secHTML).join("");
+  $("#menu2").innerHTML = EXTRA.map(secHTML).join("");
   document.querySelectorAll(".card").forEach(bindCard);
 }
 
@@ -411,12 +419,16 @@ function addToCart(it, sel, qty) {
   save(); renderCart(); toast(`${it.name} adicionado ao pedido`);
 }
 function totals() {
-  let total = 0, consult = 0, count = 0;
-  cart.forEach((l) => { const p = priceOf(ITEMS[l.id], l.sel); count += l.qty; if (p == null) consult += l.qty; else total += p * l.qty; });
-  return { total, consult, count };
+  let total = 0, consult = 0, count = 0, natal = 0, temNatal = false;
+  cart.forEach((l) => {
+    const it = ITEMS[l.id]; const p = priceOf(it, l.sel); count += l.qty;
+    if (it.natal) temNatal = true;
+    if (p == null) consult += l.qty; else { total += p * l.qty; if (it.natal) natal += p * l.qty; }
+  });
+  return { total, consult, count, natal, temNatal };
 }
 function renderCart() {
-  const { total, consult, count } = totals();
+  const { total, consult, count, natal, temNatal } = totals();
   $("#cartbar").classList.toggle("show", count > 0);
   $("#cbTotal").textContent = brl(total) + (consult ? " +" : "");
   $("#cbCount").textContent = `${count} ${count === 1 ? "item" : "itens"}`;
@@ -430,8 +442,8 @@ function renderCart() {
   $("#totals").innerHTML = cart.length ? `
     <div class="big"><span>Total</span><span>${brl(total)}</span></div>
     ${consult ? `<small>+ ${consult} ${consult === 1 ? "item" : "itens"} com valor a consultar</small>` : ""}
-    <div><span>Sinal (50%)</span><span>${brl(total / 2)}</span></div>
-    <small>Para realização das encomendas, pedimos 50% do valor.</small>` : "";
+    ${temNatal ? `<div><span>Sinal (50%) dos itens de Natal</span><span>${brl(natal / 2)}</span></div>
+    <small>Para as encomendas de Natal, pedimos 50% do valor. As cestas não entram no sinal.</small>` : ""}` : "";
   $("#form").hidden = !cart.length;
   checkEntrega();
 }
@@ -461,13 +473,13 @@ function checkEntrega() {
   $("#wrapEnd").hidden = !ent;
   $("#alertEntrega").hidden = !(ent && cart.some((l) => ITEMS[l.id].noDelivery));
 }
-function check24() { $("#alert24").hidden = $("#fData").value.slice(5) !== "12-24"; }
+function check24() { $("#alert24").hidden = $("#fData").value.slice(5) !== "12-24" || !cart.some((l) => ITEMS[l.id].natal); }
 form.addEventListener("change", () => { checkEntrega(); check24(); });
 { const t = new Date(); t.setMinutes(t.getMinutes() - t.getTimezoneOffset()); $("#fData").min = t.toISOString().slice(0, 10); }
 const fmtDate = (iso) => { const [y, m, d] = iso.split("-"); return `${d}/${m}/${y}`; };
 
 function buildMessage(f) {
-  const { total, consult } = totals(); const ent = f.receber === "Entrega"; const L = [];
+  const { total, consult, natal, temNatal } = totals(); const ent = f.receber === "Entrega"; const L = [];
   L.push("Olá, Léo! Quero fazer uma encomenda:", "");
   cart.forEach((l) => {
     const it = ITEMS[l.id]; const p = priceOf(it, l.sel); const o = optsText(it, l.sel);
@@ -476,7 +488,9 @@ function buildMessage(f) {
     if (ent && it.noDelivery) s += " — _retirada_";
     L.push(s);
   });
-  L.push("", `*Total:* ${brl(total)}` + (consult ? " + itens a consultar" : ""), `*Sinal (50%):* ${brl(total / 2)}`, "");
+  L.push("", `*Total:* ${brl(total)}` + (consult ? " + itens a consultar" : ""));
+  if (temNatal) L.push(`*Sinal (50% dos itens de Natal):* ${brl(natal / 2)}`);
+  L.push("");
   L.push(`*Nome:* ${f.nome}`, `*Recebimento:* ${f.receber}`);
   if (ent) L.push(`*Endereço:* ${f.endereco}`);
   L.push(`*Data:* ${fmtDate(f.data)}` + (f.hora ? ` às ${f.hora}` : ""));
