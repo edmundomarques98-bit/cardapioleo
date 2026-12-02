@@ -13,7 +13,7 @@
    COLOUR vinho #620C0F (fundo), areia #EEB662 (cartões e botões), caramelo #9F6928 (apoio), branco
    TYPE   Montserrat (provisória, mesma família aparente do "COZINHA ARTESANAL"); a assinatura "Léo" só como imagem
    LAYOUT laptop: painel da marca à esquerda, título e avisos à direita; celular: painel, título, avisos, botão */
-:root{color-scheme:dark;--vinho:#620C0F;--caramelo:#9F6928;--areia:#EEB662;--branco:#FFFFFF;--vinho-esc:color-mix(in srgb,var(--vinho) 78%,#000);--vinho-cl:color-mix(in srgb,var(--vinho) 90%,#fff);--suave:rgba(255,255,255,.8);--linha:rgba(238,182,98,.35);--r:18px;--f:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root{color-scheme:dark;--vinho:#620C0F;--caramelo:#9F6928;--areia:#EEB662;--branco:#FFFFFF;--vinho-esc:color-mix(in srgb,var(--vinho) 78%,#000);--vinho-cl:color-mix(in srgb,var(--vinho) 90%,#fff);--suave:rgba(255,255,255,.8);--linha:rgba(238,182,98,.35);--r:18px;--ease:cubic-bezier(.2,.7,.2,1);--f:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--vinho);color:var(--branco);font:16px/1.55 var(--f);-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:96px}
@@ -159,6 +159,34 @@ section{padding-top:52px}
 .confirm .voltar{background:transparent;border:1px solid color-mix(in srgb,var(--vinho) 40%,transparent);color:var(--vinho)}
 .toast{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,calc(-100% - 60px));z-index:50;background:var(--branco);color:var(--vinho);border-radius:999px;padding:10px 20px;box-shadow:0 10px 24px rgba(0,0,0,.3);transition:transform .3s;font-size:15px;font-weight:600;max-width:calc(100% - 32px);text-align:center}
 .toast.show{transform:translate(-50%,0)}
+/* Animações: entrada ao rolar */
+.anim .rv{opacity:0;translate:0 28px;transition:opacity .7s var(--ease) var(--dl,0s),translate .7s var(--ease) var(--dl,0s),scale .7s var(--ease) var(--dl,0s)}
+.anim .rv.in{opacity:1;translate:none;scale:none}
+.anim .hero__art.rv{translate:none;scale:.94}
+.anim .hero__art.rv.in{scale:none}
+.anim .sec-head.rv .sec-title::after{width:0;transition:width .8s var(--ease) .3s}
+.anim .sec-head.rv.in .sec-title::after{width:44px}
+.anim .card.rv{transition:opacity .7s var(--ease) var(--dl,0s),translate .7s var(--ease) var(--dl,0s),transform .35s var(--ease),box-shadow .35s var(--ease)}
+/* Animações: mouse por cima */
+.gallery__track img,.hero__art img,.footer img,.btn__ico,.navcart,.chips li,.aviso li,.nav a{transition:transform .35s var(--ease),background .2s,border-color .2s,box-shadow .35s var(--ease)}
+.gallery__track img{transition-duration:.7s}
+.btn{transition:transform .2s var(--ease),box-shadow .2s,filter .15s,background .2s,border-color .2s}
+@media(hover:hover) and (pointer:fine){
+  .card:hover{transform:translateY(-6px);box-shadow:0 24px 46px rgba(0,0,0,.38)}
+  .card:hover .gallery__track img{transform:scale(1.05)}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.28)}
+  .btn--ghost:hover{border-color:var(--areia);background:rgba(238,182,98,.1)}
+  .btn:hover .btn__ico{transform:rotate(-10deg) scale(1.1)}
+  .nav a:not(.on):hover{background:rgba(238,182,98,.16)}
+  .navcart:hover{transform:scale(1.08) rotate(-6deg);box-shadow:0 8px 18px rgba(0,0,0,.3)}
+  .hero__art:hover img{transform:scale(1.03)}
+  .chips li:hover{transform:translateY(-2px);border-color:var(--areia)}
+  .aviso li:hover{transform:translateX(4px)}
+  .footer img:hover{transform:rotate(-4deg) scale(1.05)}
+  .cartbar.show:hover{transform:translate(-50%,-3px)}
+  .pill:hover input:not(:checked)+span{background:color-mix(in srgb,var(--vinho) 10%,transparent)}
+}
+@media(prefers-reduced-motion:reduce){.anim .rv{opacity:1;translate:none;scale:none}.anim .sec-head.rv .sec-title::after{width:44px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head><body>
@@ -548,8 +576,25 @@ const navObs = new IntersectionObserver((ents) => {
 let toastT;
 function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 1800); }
 
+/* Animação de entrada ao rolar */
+function setupReveal() {
+  if (!("IntersectionObserver" in window)) return;
+  const mark = (els, step) => els.forEach((el, i) => { el.classList.add("rv"); if (step) el.style.setProperty("--dl", `${i * step}ms`); });
+  mark([...document.querySelectorAll(".hero__art, .hero__kicker, .hero h1, .hero__lead, .chips, .hero__btns")], 110);
+  mark([...document.querySelectorAll(".sec-head, .aviso, .footer img, .footer p")]);
+  const wide = matchMedia("(min-width:700px)").matches;
+  document.querySelectorAll(".grid").forEach((g) => mark([...g.querySelectorAll(".card")].map((c, i) => { if (wide) c.style.setProperty("--dl", `${(i % 2) * 120}ms`); return c; })));
+  const obs = new IntersectionObserver((ents) => ents.forEach((en) => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add("in"); obs.unobserve(en.target);
+  }), { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
+  document.documentElement.classList.add("anim");
+  document.querySelectorAll(".rv").forEach((el) => obs.observe(el));
+}
+
 renderMenu();
 renderCart();
+setupReveal();
 [...MENU.map((s) => document.getElementById(s.id)), document.getElementById("atencao")].forEach((s) => navObs.observe(s));
 }
 </script>
