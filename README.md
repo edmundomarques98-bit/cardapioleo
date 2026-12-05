@@ -1,21 +1,14 @@
-# Cardápio de Natal · Léo Cozinha Artesanal
+# Léo Cozinha Artesanal · Cardápio online
 
-Site de pedidos do Cardápio de Natal. O cliente escolhe os produtos, monta o pedido e envia tudo formatado pelo WhatsApp.
+- `index.html`: cardápio principal (afogadinhos, pães caseiros, bolos)
+- `natal/index.html`: Cardápio de Natal
 
-## Configurar o WhatsApp
-
-No `index.html`, procure por `WHATSAPP_NUMERO` e coloque o número com 55 + DDD, só números:
-
-```js
-const WHATSAPP_NUMERO = "5588999999999";
-```
-
-Se ficar vazio, o WhatsApp abre e o cliente escolhe o contato.
+O cliente monta o pedido e envia tudo formatado pelo WhatsApp da Léo (`WHATSAPP_NUMERO` em cada página).
 
 ## Editar produtos e preços
 
-Tudo fica no bloco `MENU` dentro do `index.html`. As fotos estão em `assets/img/`.
+No bloco `MENU` de cada página. Preço único: `fixed: 20`. Valor a consultar: `consult: true`. Fotos em `assets/img/`.
 
-## Publicar
+## Publicação
 
-É um site estático (HTML + imagens). Dá para subir em GitHub Pages, Netlify ou Vercel sem build.
+GitHub Pages, a partir da branch `gh-pages`: https://edmundomarques98-bit.github.io/cardapioleo/
