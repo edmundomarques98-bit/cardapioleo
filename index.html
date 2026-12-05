@@ -111,6 +111,11 @@
   .pill span { display: block; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); font-size: 16px; transition: background .15s, color .15s, border-color .15s; }
   .pill input:checked + span { background: var(--gold); color: var(--red-deep); border-color: var(--gold); }
   .pill input:focus-visible + span { outline: 2px solid var(--white); outline-offset: 2px; }
+  .card__list { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 16px; }
+  .card__list li { display: flex; gap: 8px; align-items: baseline; }
+  .card__list li::before { content: ""; flex: 0 0 6px; height: 6px; border-radius: 50%; background: var(--gold); transform: translateY(-2px); }
+  .btn--ghost { background: transparent; color: var(--white); border: 1px solid var(--gold); }
+  .btn__ico { width: 24px; height: 24px; }
   .card__foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 6px; flex-wrap: wrap; }
   .price { font-size: 28px; color: var(--gold); line-height: 1; }
   .price small { font-size: 16px; color: var(--gold); }
@@ -191,6 +196,7 @@
   <p class="hero__text">Escolha seus favoritos, monte o pedido e envie direto pelo WhatsApp.</p>
   <div class="hero__ctas">
     <a class="btn" href="#afogadinhos">Fazer meu pedido</a>
+    <a class="btn btn--ghost" href="#cestas"><svg class="btn__ico" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 15C5.5 1 26.5 1 26.5 15"/><path d="M8.5 15a3.7 3.7 0 0 1 7.4 0M11 12.4l1 1.4M13.6 12l-.4 1.6"/><path d="M17.8 15v-4.6h4.6V15M22.4 11.4h.9a1.5 1.5 0 0 1 0 3h-.9"/><path d="M3.5 15h25l-2.6 12H6.1z"/><path d="M5 20.5h22M11 15l1 12M16 15v12M21 15l-1 12"/></svg>Ver as cestas</a>
     <a class="natal-link" href="natal/">Cardápio de Natal · encomendas até <span class="gold">16/12</span> ›</a>
   </div>
 </header>
@@ -299,6 +305,19 @@ const MENU = [
       },
     ],
   },
+  {
+    id: "cestas", nav: "Cestas", title: "Cestas decorativas", sub: "",
+    items: [
+      { id: "cesta-especial", name: "Cesta Especial", photos: ["cesta-especial"], fixed: 120,
+        list: ["1 Afogadinho P", "1 pão misto M", "1 cappuccino", "1 iogurte", "Frutas", "3 salgados de forno"] },
+      { id: "cesta-super", name: "Cesta Super", photos: ["cesta-super"], fixed: 150,
+        list: ["1 afogadinho M (ou mini nakd)", "3 rosquinhas de coco", "3 salgados de forno", "1 pão misto G", "1 suco", "1 chocolate quente", "frutas"] },
+      { id: "cesta-suprema", name: "Cesta Suprema", photos: ["cesta-suprema"], fixed: 185,
+        list: ["1 pão sem recheio", "Bandeja de frios", "mini pães de leite", "pote de patê", "1 pão misto G", "1 cappuccino", "1 iogurte", "1 nakd", "1 suco", "Frutas"] },
+      { id: "cesta-100", name: "Cesta Essencial", photos: ["cesta-100"], fixed: 100,
+        list: ["1 afogadinho P", "1 pão sem recheio", "1 pão misto G", "1 cappuccino", "1 iogurte"] },
+    ],
+  },
 ];
 
 const ITEMS = {};
@@ -346,6 +365,7 @@ function cardHTML(it) {
     <div class="card__body">
       <h3 class="card__name">${esc(it.name)}</h3>
       ${it.desc ? `<p class="card__desc">${esc(it.desc)}</p>` : ""}
+      ${it.list ? `<div><p class="opt-label">Vem na cesta</p><ul class="card__list">${it.list.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
       ${opts}${text}
       <div class="card__foot">
         <div class="price" data-price></div>
@@ -514,6 +534,8 @@ function bindNav() {
   const io = new IntersectionObserver((ents) => ents.forEach((en) => {
     if (!en.isIntersecting) return;
     links.forEach((a) => a.classList.toggle("is-active", a.dataset.sec === en.target.id));
+    const act = links.find((a) => a.dataset.sec === en.target.id), bar = $("#nav");
+    if (act) bar.scrollTo({ left: act.offsetLeft - (bar.clientWidth - act.offsetWidth) / 2, behavior: "smooth" });
   }), { rootMargin: "-40% 0px -55% 0px" });
   MENU.forEach((s) => io.observe(document.getElementById(s.id)));
 }
