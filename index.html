@@ -5,39 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cardápio · Léo Cozinha Artesanal</title>
 <meta name="description" content="Cardápio da Léo Cozinha Artesanal: afogadinhos, pães caseiros e bolos. Monte seu pedido e envie pelo WhatsApp.">
-<meta name="theme-color" content="#A10107">
+<meta name="theme-color" content="#620C0F">
 <meta property="og:title" content="Cardápio · Léo Cozinha Artesanal">
 <meta property="og:description" content="Monte seu pedido e envie pelo WhatsApp.">
 <meta property="og:image" content="assets/img/bolo-chocolate.webp">
 <link rel="icon" href="assets/img/logo.webp">
-<link rel="preload" href="assets/fonts/berkshire-swash.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
 <style>
-  @font-face {
-    font-family: "Berkshire Swash";
-    src: url("assets/fonts/berkshire-swash.woff2") format("woff2");
-    font-display: swap;
-  }
-  @font-face {
-    font-family: "Halimun";
-    src: url("assets/fonts/halimun-subset.ttf") format("truetype");
-    font-display: swap;
-  }
   :root {
-    --red: #A10107;
-    --red-deep: #7F0005;
-    --red-card: #8E0006;
-    --gold: #FDBF6F;
+    --red: #620C0F;
+    --red-deep: #4B080B;
+    --red-card: #6E1417;
+    --gold: #EEB662;
+    --caramelo: #9F6928;
     --white: #FFFFFF;
     --white-soft: rgba(255,255,255,.82);
-    --line: rgba(253,191,111,.35);
+    --line: rgba(238,182,98,.35);
     --radius: 18px;
-    --font: "Berkshire Swash", Georgia, serif;
+    --font: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; scroll-padding-top: 70px; }
   body {
     margin: 0; background: var(--red); color: var(--white);
-    font-family: var(--font); font-size: 17px; line-height: 1.45;
+    font-family: var(--font); font-size: 16px; line-height: 1.5;
     -webkit-font-smoothing: antialiased; padding-bottom: 96px;
   }
   img { max-width: 100%; display: block; }
@@ -47,23 +40,18 @@
   /* ---------- HERO ---------- */
   .hero { text-align: center; padding: 48px 16px 36px; max-width: 620px; margin: 0 auto; }
   .hero__logo { width: clamp(220px, 60vw, 330px); margin: 0 auto; }
-  .hero__kicker { font-family: "Halimun", var(--font); font-size: clamp(46px, 13vw, 76px); line-height: 1.2; margin: 10px 0 4px; color: var(--gold); }
-  .hero__text { color: var(--white-soft); margin: 0 auto 24px; max-width: 420px; font-size: 18px; }
+  .hero__kicker { font-size: clamp(28px, 7vw, 40px); font-weight: 600; letter-spacing: .22em; text-transform: uppercase; line-height: 1.2; margin: 22px 0 10px; color: var(--gold); }
+  .hero__text { color: var(--white-soft); margin: 0 auto 26px; max-width: 420px; font-size: 17px; }
   .hero__ctas { display: flex; flex-direction: column; gap: 12px; align-items: center; }
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 10px;
     border: 0; border-radius: 999px; padding: 14px 26px; cursor: pointer;
-    background: var(--gold); color: var(--red-deep); font-size: 19px;
+    background: var(--gold); color: var(--red-deep); font-size: 16px; font-weight: 700;
     text-decoration: none; transition: transform .15s ease, filter .15s ease;
   }
   .btn:hover { filter: brightness(1.05); }
   .btn:active { transform: scale(.97); }
   .btn--block { width: 100%; }
-  .natal-link {
-    display: inline-flex; align-items: center; gap: 8px; color: var(--white); text-decoration: none;
-    border: 1px solid var(--line); border-radius: 999px; padding: 9px 18px; font-size: 16px; background: rgba(0,0,0,.12);
-  }
-  .natal-link:hover { border-color: var(--gold); }
 
   /* ---------- NAV ---------- */
   .nav { position: sticky; top: 0; z-index: 20; background: var(--red-deep); border-bottom: 1px solid var(--line); box-shadow: 0 6px 18px rgba(0,0,0,.18); }
@@ -71,13 +59,14 @@
   .nav__inner::-webkit-scrollbar { display: none; }
   .nav__inner > :first-child { margin-left: auto; }
   .nav__inner > :last-child { margin-right: auto; }
-  .nav a { flex: 0 0 auto; color: var(--white); text-decoration: none; font-size: 16px; padding: 7px 14px; border-radius: 999px; border: 1px solid transparent; white-space: nowrap; }
+  .nav a { flex: 0 0 auto; color: var(--white); text-decoration: none; font-size: 14px; font-weight: 600; padding: 8px 14px; border-radius: 999px; border: 1px solid transparent; white-space: nowrap; }
   .nav a.is-active { border-color: var(--gold); color: var(--gold); }
 
   /* ---------- SECTIONS ---------- */
   main { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
   section { padding: 44px 0 8px; }
-  .sec-title { font-size: clamp(32px, 8vw, 46px); font-weight: 400; margin: 0 0 6px; text-align: center; line-height: 1.15; }
+  .sec-title { font-size: clamp(26px, 6vw, 36px); font-weight: 700; letter-spacing: -.01em; margin: 0 0 18px; text-align: center; line-height: 1.15; }
+  .sec-title::after { content: ""; display: block; width: 44px; height: 3px; border-radius: 3px; background: var(--caramelo); margin: 12px auto 0; }
   .sec-sub { text-align: center; color: var(--white-soft); margin: 0 auto 26px; max-width: 560px; }
   .grid { display: grid; gap: 18px; grid-template-columns: 1fr; }
   @media (min-width: 700px) {
@@ -102,28 +91,28 @@
   .gallery__dots span { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.6); box-shadow: 0 0 4px rgba(0,0,0,.35); transition: background .2s, transform .2s; }
   .gallery__dots span.on { background: var(--gold); transform: scale(1.2); }
   .card__body { padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
-  .card__name { font-size: 25px; font-weight: 400; margin: 0; line-height: 1.15; }
+  .card__name { font-size: 21px; font-weight: 700; margin: 0; line-height: 1.15; }
   .card__desc { margin: -6px 0 0; color: var(--white-soft); }
   .opt-label { font-size: 15px; color: var(--white-soft); margin: 0 0 6px; }
   .pills { display: flex; flex-wrap: wrap; gap: 8px; }
   .pill { position: relative; }
   .pill input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
-  .pill span { display: block; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); font-size: 16px; transition: background .15s, color .15s, border-color .15s; }
+  .pill span { display: block; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); font-size: 14px; font-weight: 500; transition: background .15s, color .15s, border-color .15s; }
   .pill input:checked + span { background: var(--gold); color: var(--red-deep); border-color: var(--gold); }
   .pill input:focus-visible + span { outline: 2px solid var(--white); outline-offset: 2px; }
-  .card__list { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 16px; }
+  .card__list { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 15px; }
   .card__list li { display: flex; gap: 8px; align-items: baseline; }
   .card__list li::before { content: ""; flex: 0 0 6px; height: 6px; border-radius: 50%; background: var(--gold); transform: translateY(-2px); }
   .btn--ghost { background: transparent; color: var(--white); border: 1px solid var(--gold); }
   .btn__ico { width: 24px; height: 24px; }
   .card__foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 6px; flex-wrap: wrap; }
-  .price { font-size: 28px; color: var(--gold); line-height: 1; }
+  .price { font-size: 24px; font-weight: 700; color: var(--gold); line-height: 1; }
   .price small { font-size: 16px; color: var(--gold); }
   .buy { display: flex; align-items: center; gap: 10px; }
   .stepper { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 999px; }
   .stepper button { width: 38px; height: 38px; border: 0; background: transparent; font-size: 22px; cursor: pointer; border-radius: 50%; }
   .stepper output { min-width: 26px; text-align: center; font-size: 18px; }
-  .add { padding: 11px 20px; font-size: 17px; }
+  .add { padding: 11px 20px; font-size: 15px; }
   .add.done { background: var(--white); }
 
   .footer { text-align: center; padding: 48px 16px 20px; }
@@ -136,7 +125,7 @@
     transform: translate(-50%, 140%); transition: transform .3s ease; width: min(560px, calc(100% - 24px));
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
     background: var(--gold); color: var(--red-deep); border: 0; border-radius: 999px;
-    padding: 12px 14px 12px 22px; cursor: pointer; box-shadow: 0 12px 30px rgba(0,0,0,.35); font-size: 18px;
+    padding: 12px 14px 12px 22px; cursor: pointer; box-shadow: 0 12px 30px rgba(0,0,0,.35); font-size: 16px; font-weight: 600;
   }
   .cartbar.show { transform: translate(-50%, 0); }
   .cartbar__count { background: var(--red-deep); color: var(--gold); border-radius: 999px; padding: 6px 14px; font-size: 16px; }
@@ -155,7 +144,7 @@
   .sheet.open { transform: translateY(0); visibility: visible; transition: transform .3s ease; }
   .sheet__grab { width: 46px; height: 5px; border-radius: 9px; background: var(--line); margin: 4px auto 12px; }
   .sheet__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .sheet__head h2 { margin: 0; font-weight: 400; font-size: 30px; }
+  .sheet__head h2 { margin: 0; font-weight: 700; font-size: 24px; }
   .x { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: transparent; cursor: pointer; font-size: 20px; }
   .lines { list-style: none; margin: 14px 0; padding: 0; display: grid; gap: 10px; }
   .line { display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; align-items: center; background: var(--red-card); border: 1px solid var(--line); border-radius: 14px; padding: 10px; }
@@ -167,10 +156,10 @@
   .empty { text-align: center; color: var(--white-soft); padding: 26px 0; }
   .totals { border-top: 1px dashed var(--line); padding-top: 12px; display: grid; gap: 4px; }
   .totals div { display: flex; justify-content: space-between; }
-  .totals .big { font-size: 24px; color: var(--gold); }
+  .totals .big { font-size: 22px; font-weight: 700; color: var(--gold); }
   .totals small { color: var(--white-soft); font-size: 15px; }
   .form { display: grid; gap: 14px; margin-top: 18px; }
-  .form h3 { margin: 8px 0 0; font-weight: 400; font-size: 22px; }
+  .form h3 { margin: 8px 0 0; font-weight: 700; font-size: 18px; }
   .field label { display: block; font-size: 15px; color: var(--white-soft); margin-bottom: 6px; }
   .field input, .field textarea { width: 100%; background: var(--red-deep); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 17px; color: var(--white); }
   .field input::placeholder, .field textarea::placeholder { color: rgba(255,255,255,.45); }
@@ -197,7 +186,6 @@
   <div class="hero__ctas">
     <a class="btn" href="#afogadinhos">Fazer meu pedido</a>
     <a class="btn btn--ghost" href="#cestas"><svg class="btn__ico" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 15C5.5 1 26.5 1 26.5 15"/><path d="M8.5 15a3.7 3.7 0 0 1 7.4 0M11 12.4l1 1.4M13.6 12l-.4 1.6"/><path d="M17.8 15v-4.6h4.6V15M22.4 11.4h.9a1.5 1.5 0 0 1 0 3h-.9"/><path d="M3.5 15h25l-2.6 12H6.1z"/><path d="M5 20.5h22M11 15l1 12M16 15v12M21 15l-1 12"/></svg>Ver as cestas</a>
-    <a class="natal-link" href="natal/">Cardápio de Natal · encomendas até <span class="gold">16/12</span> ›</a>
   </div>
 </header>
 
@@ -208,7 +196,6 @@
 <footer class="footer">
   <img src="assets/img/logo-p14.webp" alt="Léo Cozinha Artesanal">
   <p>Pedidos pelo WhatsApp (88) 99624-5526</p>
-  <a class="natal-link" href="natal/">Ver Cardápio de Natal ›</a>
 </footer>
 
 <button class="cartbar" id="cartbar" type="button" aria-label="Ver meu pedido">
