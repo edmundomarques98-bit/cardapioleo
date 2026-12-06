@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cardápio · Léo Cozinha Artesanal</title>
+<meta name="description" content="Cardápio da Léo Cozinha Artesanal: afogadinhos, pães caseiros e bolos. Monte seu pedido e envie pelo WhatsApp.">
+<meta name="theme-color" content="#4B080B">
+<meta property="og:title" content="Cardápio · Léo Cozinha Artesanal">
+<meta property="og:description" content="Monte seu pedido e envie pelo WhatsApp.">
+<meta property="og:image" content="assets/img/bolo-chocolate.webp">
+<link rel="icon" href="assets/img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+<!--
+  Estilo Apple, seguindo a skill apple-design (Emil Kowalski, regras das palestras de design da Apple).
+  Técnicas: barra de vidro fixa, abertura com texto que sobe, foto que cresce ao rolar
+  (scale-in), títulos que surgem, cartões de vidro com destaque no meio da tela,
+  carrinho e painel de pedido em vidro. Só transform/opacity nas animações.
+-->
+<style>
+  :root {
+    --vinho: #620C0F;
+    --vinho-escuro: #4B080B;
+    --vinho-fundo: #3A0608;
+    --areia: #EEB662;
+    --caramelo: #9F6928;
+    --branco: #FFFFFF;
+    --txt-2: rgba(255,255,255,.78);
+    --txt-3: rgba(255,255,255,.62);
+    --vidro: rgba(255,255,255,.08);
+    --vidro-borda: rgba(255,255,255,.14);
+    --vidro-luz: rgba(255,255,255,.22);
+    --r-tile: 28px;
+    --font: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --ease: cubic-bezier(.25,1,.5,1);
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--vinho-fundo); scroll-behavior: smooth; scroll-padding-top: 64px; }
+  body {
+    margin: 0; color: var(--branco); background: transparent;
+    font-family: var(--font); font-size: 1.0625rem; line-height: 1.5; letter-spacing: 0;
+    -webkit-font-smoothing: antialiased; padding-bottom: 110px; overflow-x: hidden;
+  }
+  img { max-width: 100%; display: block; }
+  button, input, textarea { font: inherit; color: inherit; }
+  a, button, label, input { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  :focus-visible { outline: 2px solid var(--areia); outline-offset: 3px; }
+
+  /* ---------- DEPTH 0/1: fundo com luzes ---------- */
+  .ambient { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+    background: radial-gradient(120% 70% at 50% 0%, var(--vinho) 0%, var(--vinho-fundo) 70%); }
+  .ambient span { position: absolute; border-radius: 50%; filter: blur(70px); }
+  .ambient span:nth-child(1) { width: 80vw; height: 80vw; left: -30vw; top: 12vh; background: radial-gradient(circle, rgba(159,105,40,.55), transparent 70%); }
+  .ambient span:nth-child(2) { width: 70vw; height: 70vw; right: -28vw; top: 52vh; background: radial-gradient(circle, rgba(238,182,98,.28), transparent 70%); }
+
+  /* ---------- VIDRO (base) ---------- */
+  .glass {
+    background: linear-gradient(160deg, rgba(255,255,255,.12), rgba(255,255,255,.04) 45%, rgba(98,12,15,.35));
+    border: 1px solid var(--vidro-borda);
+    box-shadow: inset 0 1px 0 var(--vidro-luz), inset 0 -1px 0 rgba(0,0,0,.15), 0 20px 50px rgba(0,0,0,.28);
+    -webkit-backdrop-filter: blur(20px) saturate(150%); backdrop-filter: blur(20px) saturate(150%);
+  }
+
+  /* ---------- BARRA DO TOPO (vidro) ---------- */
+  .bar {
+    position: sticky; top: 0; z-index: 30;
+    background: rgba(58,6,8,.66); border-top: 1px solid rgba(255,255,255,.1);
+    -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%);
+  }
+  .bar::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 18px; pointer-events: none;
+    background: linear-gradient(rgba(58,6,8,.45), rgba(58,6,8,0)); }
+  .bar__in { max-width: 1080px; margin: 0 auto; height: 56px; display: flex; align-items: center; gap: 6px; padding: 0 10px 0 16px; }
+  .bar__logo { flex: 0 0 auto; display: flex; align-items: center; }
+  .bar__logo img { height: 34px; width: auto; }
+  .nav { flex: 1; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; padding: 0 4px; mask-image: linear-gradient(90deg, transparent, #000 12px, #000 calc(100% - 12px), transparent); }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { flex: 0 0 auto; color: var(--txt-2); text-decoration: none; font-size: 14px; font-weight: 500; padding: 8px 12px; border-radius: 999px; transition: color .2s, background .2s; white-space: nowrap; }
+  .nav a.is-active { color: var(--branco); background: rgba(255,255,255,.12); }
+  .bag { position: relative; flex: 0 0 auto; width: 42px; height: 42px; border: 0; border-radius: 50%; background: transparent; cursor: pointer; display: grid; place-items: center; color: var(--branco); }
+  .bag svg { width: 22px; height: 22px; }
+  .bag__n { position: absolute; top: 4px; right: 2px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--areia); color: var(--vinho-escuro); font-size: 11px; font-weight: 700; display: grid; place-items: center; transform: scale(0); transition: transform .3s var(--ease); }
+  .bag__n.show { transform: scale(1); }
+
+  /* ---------- ABERTURA ---------- */
+  .hero { text-align: center; padding: 56px 20px 0; max-width: 980px; margin: 0 auto; }
+  .hero__logo { width: clamp(180px, 46vw, 280px); margin: 0 auto 18px; }
+  .hero__eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; color: var(--areia); margin: 0 0 10px; }
+  .hero__title { font-size: clamp(3.25rem, 15vw, 7rem); font-weight: 800; letter-spacing: -.035em; line-height: 1; margin: 0; }
+  .hero__title .grad { background: linear-gradient(100deg, var(--caramelo), var(--areia) 45%, var(--caramelo) 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero__text { font-size: clamp(1.1875rem, 4.6vw, 1.5rem); font-weight: 500; color: var(--txt-2); max-width: 35rem; margin: 18px auto 28px; line-height: 1.38; letter-spacing: -.008em; }
+  .hero__ctas { display: flex; flex-wrap: wrap; gap: 14px 22px; justify-content: center; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    border: 0; border-radius: 999px; padding: 13px 24px; cursor: pointer;
+    background: var(--areia); color: var(--vinho-escuro); font-size: 16px; font-weight: 600;
+    text-decoration: none; transition: transform .2s var(--ease), filter .2s;
+  }
+  .btn:hover { filter: brightness(1.06); }
+  .btn:active, .bag:active, .x:active, .stepper button:active, .pill:active span, .link:active { transform: scale(.97); transition: transform 100ms ease-out; }
+  .stepper button:active, .x:active, .bag:active { background: rgba(255,255,255,.14); }
+  .btn--block { width: 100%; padding: 16px 24px; font-size: 17px; }
+  .link { color: var(--areia); text-decoration: none; font-size: 17px; font-weight: 500; display: inline-flex; align-items: center; gap: 4px; }
+  .link:hover { text-decoration: underline; }
+  .link svg { width: 12px; height: 12px; }
+
+  /* foto grande que cresce ao rolar (scale-in) */
+  .stage { padding: 44px 12px 0; max-width: 1080px; margin: 0 auto; }
+  .stage__frame { border-radius: 36px; overflow: hidden; transform: scale(var(--s, .86)); transform-origin: 50% 0; will-change: transform; box-shadow: 0 40px 90px rgba(0,0,0,.45); }
+  .stage__frame img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  @media (min-width: 700px) { .stage__frame img { aspect-ratio: 16 / 9; object-position: 50% 60%; } }
+
+  /* ---------- SEÇÕES ---------- */
+  main { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+  section { padding: 84px 0 0; }
+  .sec-head { padding: 0 4px 26px; }
+  .sec-eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--areia); margin: 0 0 8px; }
+  .sec-title { font-size: clamp(2.375rem, 10vw, 4rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.04; margin: 0; }
+  .sec-title .dot { color: var(--areia); }
+
+  .grid { display: grid; gap: 22px; grid-template-columns: 1fr; }
+  @media (min-width: 760px) {
+    .grid { grid-template-columns: repeat(2, 1fr); gap: 26px; }
+    .grid--single { grid-template-columns: 1fr; max-width: 920px; }
+    .grid--single .card { flex-direction: row; }
+    .grid--single .gallery { flex: 0 0 52%; aspect-ratio: auto; min-height: 460px; }
+    .grid--single .card__body { justify-content: center; padding: 34px; }
+  }
+
+  /* ---------- CARTÃO (vidro) ---------- */
+  .card { position: relative; isolation: isolate; border-radius: var(--r-tile); overflow: hidden; display: flex; flex-direction: column; }
+  .card::before { /* reflexo de luz */
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 3;
+    background: linear-gradient(120deg, rgba(255,255,255,.14), rgba(255,255,255,0) 30%);
+  }
+  .card::after { /* borda areia do destaque */
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 4;
+    border: 1.5px solid rgba(238,182,98,.9); opacity: 0; transition: opacity .5s ease;
+    box-shadow: 0 0 40px rgba(238,182,98,.18) inset;
+  }
+  .gallery { position: relative; aspect-ratio: 1 / 1; margin: 8px 8px 0; border-radius: 22px; overflow: hidden; background: rgba(0,0,0,.2); }
+  .gallery__track { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .gallery__track::-webkit-scrollbar { display: none; }
+  .gallery__track img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start; }
+  .gallery__dots { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; padding: 6px 9px; border-radius: 999px; background: rgba(0,0,0,.28); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); z-index: 5; }
+  .gallery__dots span { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.55); transition: background .2s, width .25s var(--ease); }
+  .gallery__dots span.on { background: var(--branco); width: 18px; border-radius: 4px; }
+  .card__body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
+  .card__name { font-size: 1.5rem; font-weight: 700; letter-spacing: -.015em; margin: 0; line-height: 1.12; }
+  .card__desc { margin: -8px 0 0; color: var(--txt-2); font-size: 1rem; font-weight: 500; }
+  .opt-label { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--txt-3); margin: 0 0 8px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill { position: relative; }
+  .pill input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .pill span { display: block; padding: .5625rem 1rem; border-radius: 999px; background: rgba(30,2,4,.35); border: 1px solid rgba(255,255,255,.12); transition: transform 100ms ease-out; font-size: 15px; font-weight: 500; transition: background .2s, color .2s, border-color .2s; }
+  .pill input:checked + span { background: var(--branco); color: var(--vinho-escuro); border-color: var(--branco); }
+  .pill input:focus-visible + span { outline: 2px solid var(--areia); outline-offset: 2px; }
+  .card__list { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 16px; color: rgba(255,255,255,.88); }
+  .card__list li { display: flex; gap: 10px; align-items: baseline; }
+  .card__list li::before { content: ""; flex: 0 0 5px; height: 5px; border-radius: 50%; background: var(--areia); transform: translateY(-3px); }
+  .card__foot { margin-top: auto; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.1); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .price { font-size: 1.625rem; font-weight: 700; letter-spacing: -.015em; color: var(--areia); line-height: 1; transition: text-shadow .5s; }
+  .price small { font-size: 16px; }
+  .buy { display: flex; align-items: center; gap: 10px; }
+  .stepper { display: inline-flex; align-items: center; border-radius: 999px; background: rgba(30,2,4,.35); border: 1px solid rgba(255,255,255,.12); }
+  .stepper button { width: 38px; height: 38px; border: 0; background: transparent; font-size: 20px; cursor: pointer; border-radius: 50%; }
+  .stepper output { min-width: 22px; text-align: center; font-size: 17px; font-weight: 600; }
+  .add { padding: 11px 20px; font-size: 15px; }
+  .add.done { background: var(--branco); }
+  .field label { display: block; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--txt-3); margin-bottom: 8px; }
+  .field label.pill { display: block; font-size: inherit; font-weight: inherit; letter-spacing: 0; text-transform: none; color: inherit; margin: 0; }
+  .field input, .field textarea { width: 100%; background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.14); border-radius: 14px; padding: 13px 15px; font-size: 17px; color: var(--branco); }
+  .field input::placeholder, .field textarea::placeholder { color: rgba(255,255,255,.4); }
+  .field input:focus, .field textarea:focus { outline: 2px solid var(--areia); outline-offset: 1px; }
+  .field input[type="date"], .field input[type="time"] { color-scheme: dark; }
+
+  /* ---------- DESTAQUE AO ROLAR ---------- */
+  .js-focus .card { transform: scale(.93); opacity: .6; transition: transform .6s var(--ease), opacity .6s ease; }
+  .js-focus .card.is-focus { transform: scale(1); opacity: 1; z-index: 1; }
+  .js-focus .card.is-focus::after { opacity: 1; }
+  .js-focus .card.is-focus .price { text-shadow: 0 0 20px rgba(238,182,98,.45); }
+
+  /* ---------- TEXTO QUE SURGE ---------- */
+  .js-reveal [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0s); }
+  .js-reveal [data-reveal].in { opacity: 1; transform: none; }
+
+  /* ---------- RODAPÉ ---------- */
+  .footer { text-align: center; padding: 96px 16px 24px; color: var(--txt-3); font-size: 14px; }
+  .footer img { width: 160px; margin: 0 auto 18px; opacity: .9; }
+  .footer a { color: var(--txt-2); text-decoration: none; }
+
+  /* ---------- CARRINHO (vidro) ---------- */
+  .cartbar {
+    position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 30;
+    transform: translate(-50%, 140%) scale(.92); opacity: 0; transition: transform .45s var(--ease), opacity .3s ease; width: min(520px, calc(100% - 24px));
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    border-radius: 999px; padding: 8px 8px 8px 22px; cursor: pointer; color: var(--branco); font-size: 16px; font-weight: 500;
+    background: rgba(58,6,8,.6); border: 1px solid rgba(255,255,255,.16);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 18px 40px rgba(0,0,0,.4);
+    -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+  }
+  .cartbar.show { transform: translate(-50%, 0); opacity: 1; }
+  .cartbar.show:active { transform: translate(-50%, 0) scale(.97); transition: transform 100ms ease-out; }
+  .cartbar strong { color: var(--areia); font-weight: 700; }
+  .cartbar__count { background: var(--areia); color: var(--vinho-escuro); border-radius: 999px; padding: 10px 18px; font-size: 15px; font-weight: 700; }
+  .cartbar.bump { animation: bump .4s var(--ease); }
+  @keyframes bump { 50% { transform: translate(-50%, 0) scale(1.04); } }
+
+  /* ---------- PAINEL DO PEDIDO (vidro) ---------- */
+  .sheet-bg { position: fixed; inset: 0; background: rgba(20,0,2,.5); z-index: 40; opacity: 0; pointer-events: none; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .sheet-bg.open { opacity: 1; pointer-events: auto; }
+  .sheet {
+    position: fixed; z-index: 41; left: 0; right: 0; bottom: 0; margin: 0 auto; width: min(620px, 100%); max-height: 92vh;
+    overflow-y: auto; overscroll-behavior: contain; border-radius: 30px 30px 0 0; padding: 10px 20px calc(24px + env(safe-area-inset-bottom));
+    background: rgba(58,6,8,.78); border: 1px solid rgba(255,255,255,.14); border-bottom: 0;
+    -webkit-backdrop-filter: blur(30px) saturate(160%); backdrop-filter: blur(30px) saturate(160%);
+    transform: translate3d(0, 110%, 0); visibility: hidden;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 60px 0 0 rgba(58,6,8,.96); /* cobre o fundo se a mola passar um pouco */
+  }
+  .sheet.open { visibility: visible; }
+  .sheet__drag { touch-action: none; cursor: grab; margin: -10px -20px 0; padding: 10px 20px 4px; }
+  .sheet__grab { width: 40px; height: 5px; border-radius: 9px; background: rgba(255,255,255,.25); margin: 4px auto 14px; }
+  .sheet__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .sheet__head h2 { margin: 0; font-weight: 800; font-size: 30px; letter-spacing: -.03em; }
+  .x { width: 38px; height: 38px; border-radius: 50%; border: 0; background: rgba(255,255,255,.1); cursor: pointer; font-size: 17px; }
+  .lines { list-style: none; margin: 16px 0; padding: 0; display: grid; gap: 10px; }
+  .line { display: grid; grid-template-columns: 58px 1fr auto; gap: 12px; align-items: center; background: rgba(30,2,4,.3); border: 1px solid rgba(255,255,255,.1); border-radius: 18px; padding: 10px; }
+  .line img { width: 58px; height: 58px; object-fit: cover; border-radius: 12px; }
+  .line__name { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.2; }
+  .line__opts { margin: 2px 0 0; font-size: 14px; color: var(--txt-2); overflow-wrap: anywhere; }
+  .line__price { font-size: 15px; color: var(--areia); margin-top: 4px; font-weight: 600; }
+  .line .stepper button { width: 32px; height: 32px; font-size: 18px; }
+  .empty { text-align: center; color: var(--txt-2); padding: 26px 0; }
+  .totals { border-top: 1px solid rgba(255,255,255,.12); padding-top: 14px; display: grid; gap: 4px; }
+  .totals div { display: flex; justify-content: space-between; }
+  .totals .big { font-size: 24px; font-weight: 800; letter-spacing: -.02em; color: var(--areia); }
+  .totals small { color: var(--txt-2); font-size: 15px; }
+  .form { display: grid; gap: 16px; margin-top: 22px; }
+  .form h3 { margin: 6px 0 0; font-weight: 700; font-size: 20px; letter-spacing: -.02em; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .err { color: var(--areia); font-size: 15px; min-height: 1em; margin: 0; text-align: center; }
+  .aviso { margin: 0; text-align: center; color: var(--txt-2); font-size: 15px; }
+  .wa-ico { width: 22px; height: 22px; }
+  .toast {
+    position: fixed; top: 66px; left: 50%; transform: translate(-50%, -20px); opacity: 0; z-index: 50;
+    background: rgba(255,255,255,.92); color: var(--vinho-escuro); border-radius: 999px; padding: 10px 20px; font-weight: 600;
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    box-shadow: 0 10px 24px rgba(0,0,0,.3); transition: transform .35s var(--ease), opacity .35s; font-size: 15px; white-space: nowrap; pointer-events: none;
+  }
+  .toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+  /* Sem suporte a vidro: cor sólida */
+  @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    .bar, .cartbar, .sheet { background: var(--vinho-escuro); }
+    .glass { background: #5A1013; }
+  }
+  /* Menos movimento */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; scroll-behavior: auto !important; }
+    .js-focus .card, .js-focus .card.is-focus { transform: none; opacity: 1; }
+    .js-reveal [data-reveal] { opacity: 1; transform: none; }
+    .stage__frame { transform: none; }
+    .cartbar { transition: opacity .2s ease !important; transform: translate(-50%, 0); }
+    .sheet { transition: opacity .2s ease !important; }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .bar, .cartbar, .sheet, .glass, .gallery__dots, .toast { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+    .bar, .cartbar, .sheet { background: var(--vinho-escuro); }
+    .glass { background: #5A1013; }
+  }
+  @media (prefers-contrast: more) {
+    .bar, .cartbar, .sheet { background: var(--vinho-fundo); }
+    .glass { background: #4B080B; border-color: rgba(255,255,255,.6); }
+    :root { --txt-2: #fff; --txt-3: rgba(255,255,255,.85); }
+  }
+</style>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"><span></span><span></span></div>
+
+<header class="bar">
+  <div class="bar__in">
+    <a class="bar__logo" href="#topo" aria-label="Léo Cozinha Artesanal, voltar ao topo"><img src="assets/img/monograma-branco.webp" alt=""></a>
+    <nav class="nav" id="nav" aria-label="Categorias"></nav>
+    <button class="bag" id="bag" type="button" aria-label="Ver meu pedido">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+      <span class="bag__n" id="bagN">0</span>
+    </button>
+  </div>
+</header>
+
+<div class="hero" id="topo">
+  <img class="hero__logo" src="assets/img/logo.webp" alt="Léo Cozinha Artesanal" data-reveal>
+  <h1 class="hero__title" data-reveal style="--d:.08s"><span class="grad">Cardápio</span></h1>
+  <p class="hero__text" data-reveal style="--d:.16s">Escolha seus favoritos, monte o pedido e envie direto pelo WhatsApp.</p>
+  <div class="hero__ctas" data-reveal style="--d:.24s">
+    <a class="btn" href="#afogadinhos">Fazer meu pedido</a>
+    <a class="link" href="#cestas">Ver as cestas <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 2l4 4-4 4"/></svg></a>
+  </div>
+</div>
+
+<div class="stage" aria-hidden="true">
+  <div class="stage__frame" id="stage"><img src="assets/img/bolo-chocolate.webp" alt="" fetchpriority="high"></div>
+</div>
+
+<main id="menu"></main>
+
+<footer class="footer">
+  <img src="assets/img/logo-p14.webp" alt="Léo Cozinha Artesanal">
+  <p>Pedidos pelo WhatsApp <a href="https://wa.me/5588996245526">(88) 99624-5526</a></p>
+</footer>
+
+<button class="cartbar" id="cartbar" type="button" aria-label="Ver meu pedido">
+  <span>Meu pedido · <strong id="cartbarTotal">R$ 0,00</strong></span>
+  <span class="cartbar__count" id="cartbarCount">0 itens</span>
+</button>
+
+<div class="sheet-bg" id="sheetBg"></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true">
+  <div class="sheet__drag" id="sheetDrag">
+    <div class="sheet__grab"></div>
+    <div class="sheet__head">
+      <h2 id="sheetTitle">Meu pedido</h2>
+      <button class="x" id="closeSheet" type="button" aria-label="Fechar">✕</button>
+    </div>
+  </div>
+  <ul class="lines" id="lines"></ul>
+  <div class="totals" id="totals"></div>
+
+  <form class="form" id="form" novalidate>
+    <h3>Seus dados</h3>
+    <div class="field">
+      <label for="fNome">Seu nome</label>
+      <input id="fNome" name="nome" autocomplete="name" placeholder="Como podemos te chamar?" required>
+    </div>
+    <div class="field">
+      <label>Como você quer receber?</label>
+      <div class="pills" role="radiogroup">
+        <label class="pill"><input type="radio" name="receber" value="Retirada" checked><span>Retirada</span></label>
+        <label class="pill"><input type="radio" name="receber" value="Entrega"><span>Entrega</span></label>
+      </div>
+    </div>
+    <div class="field" id="wrapEndereco" hidden>
+      <label for="fEndereco">Endereço para entrega</label>
+      <input id="fEndereco" name="endereco" autocomplete="street-address" placeholder="Rua, número, bairro e ponto de referência">
+    </div>
+    <div class="row2">
+      <div class="field"><label for="fData">Data</label><input id="fData" name="data" type="date" required></div>
+      <div class="field"><label for="fHora">Horário</label><input id="fHora" name="hora" type="time"></div>
+    </div>
+    <div class="field">
+      <label for="fObs">Observações (opcional)</label>
+      <textarea id="fObs" name="obs" rows="3" placeholder="Algum detalhe sobre o pedido?"></textarea>
+    </div>
+    <p class="err" id="err" role="alert"></p>
+    <p class="aviso">Vamos encaminhar pro WhatsApp para você confirmar o seu pedido e pagamento.</p>
+    <button class="btn btn--block" type="submit" id="sendBtn">
+      @@WA_ICON@@
+      Enviar pedido pelo WhatsApp
+    </button>
+  </form>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
