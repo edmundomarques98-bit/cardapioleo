@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cardápio · Léo Cozinha Artesanal</title>
+<meta name="description" content="Cardápio da Léo Cozinha Artesanal: afogadinhos, pães caseiros, bolos e cestas. Monte seu pedido e envie pelo WhatsApp.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#620C0F">
+<meta property="og:title" content="Cardápio · Léo Cozinha Artesanal">
+<meta property="og:description" content="Monte seu pedido e envie pelo WhatsApp.">
+<meta property="og:image" content="../assets/img/bolo-chocolate.webp">
+<link rel="icon" href="../assets/img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+<!--
+  Estilo app de delivery: capa com a marca, abas de categoria fixas, lista com foto
+  e botão +, tela do produto, sacola fixa embaixo (celular) ou ao lado (computador).
+  Cores do manual Léo Cozinha: vinho #620C0F, caramelo #9F6928, areia #EEB662, branco.
+-->
+<style>
+  :root {
+    --vinho: #620C0F;
+    --vinho-2: rgba(98,12,15,.68);
+    --vinho-3: rgba(98,12,15,.48);
+    --linha: rgba(98,12,15,.10);
+    --tinta: rgba(238,182,98,.16);
+    --areia: #EEB662;
+    --caramelo: #9F6928;
+    --branco: #FFFFFF;
+    --font: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --ease: cubic-bezier(.25,1,.5,1);
+    --tabs-h: 56px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--tabs-h) + 12px); }
+  body {
+    margin: 0; background: var(--branco); color: var(--vinho);
+    font-family: var(--font); font-size: 15px; line-height: 1.45;
+    -webkit-font-smoothing: antialiased; padding-bottom: 96px;
+  }
+  img { max-width: 100%; display: block; }
+  button, input, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  a, button, label, input { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  :focus-visible { outline: 2px solid var(--caramelo); outline-offset: 2px; }
+
+  /* ---------- CAPA ---------- */
+  .cover { position: relative; height: 200px; overflow: hidden; background: var(--vinho); }
+  .cover__bg { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; opacity: .55; }
+  .cover::after { content: ""; position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, rgba(98,12,15,.35), rgba(98,12,15,.9)); }
+  .cover__logo { position: absolute; z-index: 1; left: 50%; top: 50%; transform: translate(-50%, -58%); width: 168px; }
+
+  .store { position: relative; z-index: 2; max-width: 1200px; margin: -26px auto 0; padding: 0 16px; }
+  .store__card {
+    background: var(--branco); border-radius: 20px; padding: 16px 16px 14px;
+    box-shadow: 0 10px 30px rgba(98,12,15,.12), 0 0 0 1px var(--linha);
+    display: grid; grid-template-columns: 56px 1fr; gap: 4px 14px; align-items: center;
+  }
+  .store__avatar { grid-row: span 2; width: 56px; height: 56px; border-radius: 50%; background: var(--vinho); display: grid; place-items: center; }
+  .store__avatar img { height: 34px; width: auto; }
+  .store__name { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -.01em; line-height: 1.2; }
+  .store__sub { margin: 0; font-size: 13px; color: var(--vinho-2); }
+  .chips { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 999px; background: var(--tinta); color: var(--vinho); text-decoration: none; }
+  .chip svg { width: 14px; height: 14px; flex: 0 0 auto; color: var(--caramelo); }
+
+  /* ---------- ABAS ---------- */
+  .tabs { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--linha); margin-top: 14px; }
+  .tabs__in { max-width: 1200px; margin: 0 auto; height: var(--tabs-h); display: flex; align-items: center; gap: 8px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
+  .tabs__in::-webkit-scrollbar { display: none; }
+  .tabs a { flex: 0 0 auto; text-decoration: none; color: var(--vinho); font-size: 14px; font-weight: 600; padding: 8px 14px; border-radius: 999px; background: var(--tinta); white-space: nowrap; transition: background .2s, color .2s; }
+  .tabs a.is-active { background: var(--vinho); color: var(--branco); }
+
+  /* ---------- LAYOUT ---------- */
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+  .sec { padding-top: 22px; }
+  .sec__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 6px; }
+  .sec__title { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -.01em; }
+  .sec__count { font-size: 12px; font-weight: 600; color: var(--vinho-3); }
+  .list { list-style: none; margin: 0; padding: 0; }
+
+  /* ---------- ITEM ---------- */
+  .item { display: grid; grid-template-columns: 1fr 108px; gap: 14px; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--linha); padding: 14px 0; align-items: center; }
+  .list li:last-child .item { border-bottom: 0; }
+  .item__name { margin: 0 0 4px; font-size: 16px; font-weight: 700; line-height: 1.25; }
+  .item__desc { margin: 0 0 8px; font-size: 13px; color: var(--vinho-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .item__price { font-size: 15px; font-weight: 700; color: var(--vinho); }
+  .item__price small { font-weight: 600; color: var(--vinho-2); }
+  .item__ph { position: relative; width: 108px; height: 108px; border-radius: 14px; overflow: hidden; background: var(--tinta); }
+  .item__ph img { width: 100%; height: 100%; object-fit: cover; }
+  .item__plus { position: absolute; right: 6px; bottom: 6px; width: 32px; height: 32px; border-radius: 50%; background: var(--areia); color: var(--vinho); display: grid; place-items: center; box-shadow: 0 4px 10px rgba(98,12,15,.25); }
+  .item__plus svg { width: 16px; height: 16px; }
+  .item__qty { position: absolute; left: 6px; top: 6px; min-width: 24px; height: 24px; padding: 0 7px; border-radius: 999px; background: var(--vinho); color: var(--branco); font-size: 12px; font-weight: 700; display: none; place-items: center; }
+  .item__qty.show { display: grid; }
+  .item:active .item__ph img { transform: scale(.97); }
+  .item__ph img { transition: transform .15s var(--ease); }
+
+  .footer { text-align: center; padding: 34px 16px 20px; color: var(--vinho-2); font-size: 13px; }
+  .footer a { color: var(--vinho); font-weight: 700; }
+
+  /* ---------- BOTÕES ---------- */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 14px; background: var(--vinho); color: var(--branco); font-weight: 700; font-size: 15px; padding: 14px 18px; text-decoration: none; transition: transform .12s var(--ease), opacity .2s; }
+  .btn:active { transform: scale(.98); }
+  .btn--block { width: 100%; }
+  .stepper { display: inline-flex; align-items: center; border-radius: 12px; background: var(--tinta); }
+  .stepper button { width: 38px; height: 40px; border: 0; background: none; font-size: 20px; font-weight: 600; color: var(--vinho); }
+  .stepper output { min-width: 26px; text-align: center; font-weight: 700; }
+
+  /* ---------- SACOLA FIXA (celular) ---------- */
+  .cartbar {
+    position: fixed; z-index: 30; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom));
+    display: flex; align-items: center; gap: 12px; border: 0; border-radius: 16px; padding: 14px 16px;
+    background: var(--vinho); color: var(--branco); font-weight: 700; font-size: 15px;
+    box-shadow: 0 12px 30px rgba(98,12,15,.35);
+    transform: translateY(140%); transition: transform .35s var(--ease);
+  }
+  .cartbar.show { transform: none; }
+  .cartbar.bump { animation: bump .35s var(--ease); }
+  @keyframes bump { 40% { transform: scale(1.03); } }
+  .cartbar__n { min-width: 26px; height: 26px; padding: 0 7px; border-radius: 999px; background: var(--areia); color: var(--vinho); display: grid; place-items: center; font-size: 13px; }
+  .cartbar__label { flex: 1; text-align: left; }
+
+  /* ---------- PAINÉIS (produto e sacola) ---------- */
+  .scrim { position: fixed; inset: 0; z-index: 40; background: rgba(40,4,6,.5); opacity: 0; pointer-events: none; transition: opacity .25s; }
+  .scrim.open { opacity: 1; pointer-events: auto; }
+  .panel {
+    position: fixed; z-index: 50; left: 0; right: 0; bottom: 0; max-height: 92vh; max-height: 92dvh;
+    background: var(--branco); border-radius: 22px 22px 0 0; display: flex; flex-direction: column;
+    transform: translateY(105%); transition: transform .38s var(--ease); visibility: hidden;
+  }
+  .panel.open { transform: none; visibility: visible; }
+  .panel__body { overflow-y: auto; overscroll-behavior: contain; flex: 1; }
+  .panel__grab { width: 40px; height: 5px; border-radius: 3px; background: var(--linha); margin: 8px auto 0; }
+  .panel__head { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px 6px; }
+  .panel__head h2 { margin: 0; font-size: 19px; font-weight: 800; }
+  .x { width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--tinta); color: var(--vinho); font-size: 15px; display: grid; place-items: center; }
+  .panel__foot { padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--linha); background: var(--branco); }
+
+  /* produto */
+  .gallery { position: relative; background: var(--tinta); }
+  .gallery__track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; aspect-ratio: 4 / 3.4; }
+  .gallery__track::-webkit-scrollbar { display: none; }
+  .gallery__track img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start; }
+  .gallery__dots { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; gap: 6px; }
+  .gallery__dots span { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.55); }
+  .gallery__dots span.on { background: var(--branco); }
+  .prod .x { position: absolute; top: 12px; right: 12px; z-index: 2; background: rgba(255,255,255,.92); }
+  .prod__info { padding: 16px; display: grid; gap: 14px; }
+  .prod__name { margin: 0; font-size: 21px; font-weight: 800; line-height: 1.2; }
+  .prod__desc { margin: 4px 0 0; color: var(--vinho-2); font-size: 14px; }
+  .prod__price { font-size: 18px; font-weight: 800; }
+  .group { border-top: 8px solid var(--tinta); margin: 0 -16px; padding: 14px 16px 0; }
+  .group__label { margin: 0 0 10px; font-size: 14px; font-weight: 800; display: flex; justify-content: space-between; align-items: center; }
+  .group__label em { font-style: normal; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--branco); background: var(--vinho); padding: 3px 8px; border-radius: 6px; }
+  .incl { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 14px; }
+  .incl li { display: flex; gap: 10px; align-items: flex-start; }
+  .incl li::before { content: ""; width: 6px; height: 6px; margin-top: 7px; border-radius: 50%; background: var(--caramelo); flex: 0 0 auto; }
+  .radios { display: grid; }
+  .radio { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--linha); font-size: 15px; font-weight: 500; }
+  .radio:last-child { border-bottom: 0; }
+  .radio input { appearance: none; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--vinho-3); margin: 0; display: grid; place-items: center; }
+  .radio input:checked { border-color: var(--vinho); }
+  .radio input:checked::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--vinho); }
+  .add-row { display: flex; gap: 12px; align-items: center; }
+  .add-row .btn { flex: 1; justify-content: space-between; }
+
+  /* campos */
+  .field { display: grid; gap: 6px; }
+  .field label, .field > span { font-size: 13px; font-weight: 700; }
+  .field input, .field textarea { width: 100%; border: 1px solid rgba(98,12,15,.2); border-radius: 12px; padding: 12px 14px; background: var(--branco); color: var(--vinho); font-size: 16px; }
+  .field input::placeholder, .field textarea::placeholder { color: var(--vinho-3); }
+  .field input:focus, .field textarea:focus { outline: 0; border-color: var(--vinho); box-shadow: 0 0 0 3px var(--tinta); }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px; border-radius: 12px; background: var(--tinta); }
+  .seg label { position: relative; }
+  .seg input { position: absolute; opacity: 0; }
+  .seg span { display: block; text-align: center; padding: 10px; border-radius: 9px; font-weight: 700; font-size: 14px; }
+  .seg input:checked + span { background: var(--branco); box-shadow: 0 2px 6px rgba(98,12,15,.15); }
+  .seg input:focus-visible + span { outline: 2px solid var(--caramelo); }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  /* sacola */
+  .lines { list-style: none; margin: 0; padding: 0 16px; }
+  .line { display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--linha); }
+  .line img { width: 56px; height: 56px; border-radius: 12px; object-fit: cover; }
+  .line__name { margin: 0; font-weight: 700; font-size: 14px; line-height: 1.25; }
+  .line__opts { margin: 2px 0 0; font-size: 12px; color: var(--vinho-2); }
+  .line__price { margin-top: 4px; font-size: 14px; font-weight: 700; }
+  .line .stepper button { width: 32px; height: 34px; font-size: 18px; }
+  .empty { text-align: center; color: var(--vinho-2); padding: 28px 8px; font-size: 14px; }
+  .empty b { display: block; color: var(--vinho); font-size: 15px; margin-bottom: 4px; }
+  .totals { padding: 12px 16px 0; }
+  .totals .big { display: flex; justify-content: space-between; font-size: 17px; font-weight: 800; }
+  .totals small { display: block; margin-top: 4px; color: var(--vinho-2); font-size: 12px; }
+  .form { padding: 6px 16px 4px; display: grid; gap: 14px; }
+  .form h3 { margin: 14px 0 0; font-size: 15px; font-weight: 800; }
+  .err { margin: 0; color: var(--vinho); font-weight: 700; font-size: 13px; min-height: 0; }
+  .err:empty { display: none; }
+  .aviso { margin: 0 0 10px; display: flex; gap: 10px; align-items: flex-start; font-size: 13px; font-weight: 600; background: var(--tinta); border-radius: 12px; padding: 10px 12px; }
+  .aviso svg { width: 18px; height: 18px; flex: 0 0 auto; color: var(--caramelo); margin-top: 1px; }
+  .wa-ico { width: 20px; height: 20px; }
+
+  .toast { position: fixed; z-index: 60; left: 50%; top: 14px; transform: translate(-50%, -200%); visibility: hidden; background: var(--vinho); color: var(--branco); font-size: 13px; font-weight: 600; padding: 10px 16px; border-radius: 999px; box-shadow: 0 8px 20px rgba(98,12,15,.3); transition: transform .3s var(--ease), visibility .3s; white-space: nowrap; max-width: calc(100vw - 24px); overflow: hidden; text-overflow: ellipsis; }
+  .toast.show { transform: translate(-50%, 0); visibility: visible; }
+
+  /* ---------- COMPUTADOR ---------- */
+  @media (min-width: 1024px) {
+    body { padding-bottom: 0; font-size: 15px; }
+    .cover { height: 260px; }
+    .cover__logo { width: 210px; }
+    .store__card { grid-template-columns: 72px 1fr auto; padding: 18px 22px; }
+    .store__avatar { width: 72px; height: 72px; }
+    .store__avatar img { height: 44px; }
+    .store__name { font-size: 22px; }
+    .chips { grid-column: 3; grid-row: 1 / span 2; margin: 0; justify-content: flex-end; }
+    .page { max-width: 1200px; margin: 0 auto; padding: 0 16px; display: grid; grid-template-columns: 1fr 380px; gap: 32px; align-items: start; }
+    .wrap { padding: 0; }
+    .list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .list li { border: 1px solid var(--linha); border-radius: 16px; padding: 0 14px; transition: box-shadow .2s, border-color .2s; }
+    .list li:hover { border-color: rgba(98,12,15,.22); box-shadow: 0 8px 22px rgba(98,12,15,.08); }
+    .item, .list li:last-child .item { border-bottom: 0; }
+    .sec__title { font-size: 22px; }
+    .cartbar { display: none; }
+    /* sacola vira coluna fixa ao lado */
+    .panel--cart { position: sticky; top: calc(var(--tabs-h) + 20px); margin-top: 22px; max-height: calc(100vh - var(--tabs-h) - 40px); transform: none; visibility: visible; border-radius: 20px; box-shadow: 0 0 0 1px var(--linha), 0 12px 30px rgba(98,12,15,.08); z-index: 1; }
+    .panel--cart .panel__grab, .panel--cart .x { display: none; }
+    .panel--cart .panel__head { padding-top: 16px; }
+    /* produto vira janela no centro */
+    .prod { left: 50%; right: auto; bottom: auto; top: 50%; width: 520px; max-height: 88vh; border-radius: 22px; transform: translate(-50%, -46%) scale(.98); opacity: 0; transition: transform .3s var(--ease), opacity .2s; overflow: hidden; }
+    .prod.open { transform: translate(-50%, -50%); opacity: 1; }
+    .prod .panel__grab { display: none; }
+    .scrim--cart { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="cover" id="topo">
+  <img class="cover__bg" src="../assets/img/bolo-chocolate.webp" alt="" fetchpriority="high">
+  <img class="cover__logo" src="../assets/img/logo.webp" alt="Léo Cozinha Artesanal">
+</header>
+
+<div class="store">
+  <div class="store__card">
+    <div class="store__avatar"><img src="../assets/img/monograma-branco.webp" alt=""></div>
+    <h1 class="store__name">Léo Cozinha Artesanal</h1>
+    <p class="store__sub">Afogadinhos, pães caseiros, bolos e cestas</p>
+    <div class="chips">
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Retirada ou entrega</span>
+      <a class="chip" href="https://wa.me/5588996245526"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.29A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41"/></svg>(88) 99624-5526</a>
+    </div>
+  </div>
+</div>
+
+<nav class="tabs" aria-label="Categorias"><div class="tabs__in" id="tabs"></div></nav>
+
+<div class="page">
+  <main class="wrap" id="menu"></main>
+
+  <div class="scrim scrim--cart" id="cartScrim"></div>
+  <aside class="panel panel--cart" id="cart" role="dialog" aria-labelledby="cartTitle">
+    <div class="panel__grab"></div>
+    <div class="panel__head">
+      <h2 id="cartTitle">Sua sacola</h2>
+      <button class="x" id="closeCart" type="button" aria-label="Fechar">✕</button>
+    </div>
+    <div class="panel__body">
+      <ul class="lines" id="lines"></ul>
+      <div class="totals" id="totals"></div>
+      <form class="form" id="form" novalidate>
+        <h3>Seus dados</h3>
+        <div class="field">
+          <label for="fNome">Seu nome</label>
+          <input id="fNome" name="nome" autocomplete="name" placeholder="Como podemos te chamar?" required>
+        </div>
+        <div class="field">
+          <span>Como você quer receber?</span>
+          <div class="seg" role="radiogroup" aria-label="Como você quer receber?">
+            <label><input type="radio" name="receber" value="Retirada" checked><span>Retirada</span></label>
+            <label><input type="radio" name="receber" value="Entrega"><span>Entrega</span></label>
+          </div>
+        </div>
+        <div class="field" id="wrapEndereco" hidden>
+          <label for="fEndereco">Endereço para entrega</label>
+          <input id="fEndereco" name="endereco" autocomplete="street-address" placeholder="Rua, número, bairro e ponto de referência">
+        </div>
+        <div class="row2">
+          <div class="field"><label for="fData">Data</label><input id="fData" name="data" type="date" required></div>
+          <div class="field"><label for="fHora">Horário</label><input id="fHora" name="hora" type="time"></div>
+        </div>
+        <div class="field">
+          <label for="fObs">Observações (opcional)</label>
+          <textarea id="fObs" name="obs" rows="2" placeholder="Algum detalhe sobre o pedido?"></textarea>
+        </div>
+        <p class="err" id="err" role="alert"></p>
+      </form>
+    </div>
+    <div class="panel__foot" id="cartFoot">
+      <p class="aviso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>Vamos encaminhar pro WhatsApp para você confirmar o seu pedido e pagamento.</p>
+      <button class="btn btn--block" type="submit" form="form" id="sendBtn">
+        <svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.29A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41"/></svg>
+        Enviar pedido pelo WhatsApp
+      </button>
+    </div>
+  </aside>
+</div>
+
+<footer class="footer">
+  <p>Pedidos pelo WhatsApp <a href="https://wa.me/5588996245526">(88) 99624-5526</a></p>
+</footer>
+
+<button class="cartbar" id="cartbar" type="button" aria-label="Ver sacola">
+  <span class="cartbar__n" id="cartbarCount">0</span>
+  <span class="cartbar__label">Ver sacola</span>
+  <strong id="cartbarTotal">R$ 0,00</strong>
+</button>
+
+<div class="scrim" id="prodScrim"></div>
+<aside class="panel prod" id="prod" role="dialog" aria-modal="true" aria-labelledby="prodName" aria-hidden="true"></aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* WhatsApp da Léo (55 + DDD + número) */
+const WHATSAPP_NUMERO = "5588996245526";
+
+const IMG = (n) => `../assets/img/${n}.webp`;
+const brl = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+/* =========================================================
+   CARDÁPIO
+   Preço de cada produto: `fixed: 20` (preço único).
+   Para valor a consultar, use `consult: true`.
+   ========================================================= */
+const MENU = [
+  {
+    id: "afogadinhos", nav: "Afogadinhos", title: "Afogadinhos", sub: "",
+    items: [
+      { id: "afog-choc", name: "Afogadinho de Chocolate", photos: ["afogadinho-chocolate"], fixed: 20 },
+      { id: "afog-duo", name: "Afogadinho Duo", photos: ["afogadinho-duo-1", "afogadinho-duo-2"], fixed: 20 },
+    ],
+  },
+  {
+    id: "paes", nav: "Pães caseiros", title: "Pães Caseiros", sub: "",
+    items: [
+      {
+        id: "pao", name: "Pão Caseiro Recheado", desc: "Escolha o sabor",
+        photos: ["pao-presunto-queijo", "pao-calabresa-queijo"],
+        photoBy: { key: "sabor", map: { "Presunto e queijo": 0, "Calabresa e queijo": 1 } },
+        options: [{ key: "sabor", label: "Sabor", choices: ["Presunto e queijo", "Calabresa e queijo"] }],
+        fixed: 20,
+      },
+    ],
+  },
+  {
+    id: "bolos", nav: "Bolos", title: "Bolos", sub: "",
+    items: [
+      { id: "bolo-choc", name: "Bolo de Chocolate", photos: ["bolo-chocolate"], fixed: 20 },
+      {
+        id: "bolo-pers", name: "Bolo Personalizado", desc: "Com nome ou tema da sua festa",
+        photos: ["bolo-personalizado-1", "bolo-personalizado-2"],
+        text: { key: "tema", label: "Tema, nome ou ideia do bolo", placeholder: "Ex.: aniversário de 7 anos, tema futebol" },
+        fixed: 20,
+      },
+    ],
+  },
+  {
+    id: "cestas", nav: "Cestas", title: "Cestas decorativas", sub: "",
+    items: [
+      { id: "cesta-especial", name: "Cesta Especial", photos: ["cesta-especial"], fixed: 120,
+        list: ["1 Afogadinho P", "1 pão misto M", "1 cappuccino", "1 iogurte", "Frutas", "3 salgados de forno"] },
+      { id: "cesta-super", name: "Cesta Super", photos: ["cesta-super"], fixed: 150,
+        list: ["1 afogadinho M (ou mini nakd)", "3 rosquinhas de coco", "3 salgados de forno", "1 pão misto G", "1 suco", "1 chocolate quente", "frutas"] },
+      { id: "cesta-suprema", name: "Cesta Suprema", photos: ["cesta-suprema"], fixed: 185,
+        list: ["1 pão sem recheio", "Bandeja de frios", "mini pães de leite", "pote de patê", "1 pão misto G", "1 cappuccino", "1 iogurte", "1 nakd", "1 suco", "Frutas"] },
+      { id: "cesta-100", name: "Cesta Essencial", photos: ["cesta-100"], fixed: 100,
+        list: ["1 afogadinho P", "1 pão sem recheio", "1 pão misto G", "1 cappuccino", "1 iogurte"] },
+    ],
+  },
+];
+
+const ITEMS = {};
+MENU.forEach((s) => s.items.forEach((it) => (ITEMS[it.id] = it)));
+
+function priceOf(item, sel) {
+  if (item.consult) return null;
+  if (item.fixed != null) return item.fixed;
+  return item.prices[item.priceKeys.map((k) => sel[k]).join("|")];
+}
+
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const desktop = matchMedia("(min-width: 1024px)");
+const PLUS = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>`;
+
+/* resumo curto da linha do cardápio */
+function summary(it) {
+  if (it.desc) return it.desc;
+  if (it.list) return it.list.join(", ");
+  return "";
+}
+
+/* ---------- CARDÁPIO ---------- */
+function renderMenu() {
+  $("#tabs").innerHTML = MENU.map((s) => `<a href="#${s.id}" data-sec="${s.id}">${esc(s.nav)}</a>`).join("");
+  $("#menu").innerHTML = MENU.map((s) => `
+    <section class="sec" id="${s.id}">
+      <div class="sec__head"><h2 class="sec__title">${esc(s.title)}</h2><span class="sec__count">${s.items.length} ${s.items.length === 1 ? "opção" : "opções"}</span></div>
+      <ul class="list">${s.items.map((it) => {
+        const p = priceOf(it, defaultSel(it));
+        const sm = summary(it);
+        return `<li><button class="item" type="button" data-open="${it.id}" aria-label="${esc(it.name)}, ${p == null ? "valor a consultar" : brl(p)}">
+          <div>
+            <h3 class="item__name">${esc(it.name)}</h3>
+            ${sm ? `<p class="item__desc">${esc(sm)}</p>` : ""}
+            <div class="item__price">${p == null ? "<small>Valor a consultar</small>" : brl(p)}</div>
+          </div>
+          <div class="item__ph"><img src="${IMG(it.photos[0])}" alt="" loading="lazy" decoding="async"><span class="item__qty" data-qty-of="${it.id}"></span><span class="item__plus">${PLUS}</span></div>
+        </button></li>`;
+      }).join("")}</ul>
+    </section>`).join("");
+  $("#menu").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-open]"); if (b) openProduct(ITEMS[b.dataset.open], b);
+  });
+}
+function defaultSel(it) {
+  const sel = {}; (it.options || []).forEach((o) => (sel[o.key] = o.choices[0])); return sel;
+}
+
+/* ---------- TELA DO PRODUTO ---------- */
+const prodEl = $("#prod"), prodScrim = $("#prodScrim");
+let prodOpener = null;
+function openProduct(it, opener) {
+  prodOpener = opener || null;
+  let qty = 1;
+  const photos = it.photos.map((p) => `<img src="${IMG(p)}" alt="${esc(it.name)}" decoding="async">`).join("");
+  const dots = it.photos.length > 1 ? `<div class="gallery__dots">${it.photos.map((_, i) => `<span class="${i ? "" : "on"}"></span>`).join("")}</div>` : "";
+  const opts = (it.options || []).map((o) => `
+    <div class="group" role="radiogroup" aria-label="${esc(o.label)}">
+      <p class="group__label">${esc(o.label)} <em>Obrigatório</em></p>
+      <div class="radios">${o.choices.map((c, i) => `<label class="radio"><span>${esc(c)}</span><input type="radio" name="p-${o.key}" value="${esc(c)}" ${i ? "" : "checked"}></label>`).join("")}</div>
+    </div>`).join("");
+  const text = it.text ? `
+    <div class="group"><div class="field">
+      <label for="p-text">${esc(it.text.label)}</label>
+      <input id="p-text" data-text placeholder="${esc(it.text.placeholder)}" maxlength="140">
+    </div></div>` : "";
+  const list = it.list ? `<div class="group"><p class="group__label">Vem na cesta</p><ul class="incl">${it.list.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : "";
+  prodEl.innerHTML = `
+    <div class="panel__body">
+      <div class="panel__grab" style="position:absolute;left:0;right:0;top:0;z-index:2;background:rgba(255,255,255,.7)"></div>
+      <button class="x" type="button" data-close aria-label="Fechar">✕</button>
+      <div class="gallery"><div class="gallery__track">${photos}</div>${dots}</div>
+      <div class="prod__info">
+        <div>
+          <h2 class="prod__name" id="prodName">${esc(it.name)}</h2>
+          ${it.desc ? `<p class="prod__desc">${esc(it.desc)}</p>` : ""}
+        </div>
+        <div class="prod__price" data-unit></div>
+        ${list}${opts}${text}
+      </div>
+    </div>
+    <div class="panel__foot">
+      <div class="add-row">
+        <div class="stepper"><button type="button" data-q="-1" aria-label="Diminuir">−</button><output data-qty>1</output><button type="button" data-q="1" aria-label="Aumentar">+</button></div>
+        <button class="btn" type="button" data-add><span>Adicionar</span><span data-sum></span></button>
+      </div>
+    </div>`;
+  const track = $(".gallery__track", prodEl);
+  const dotEls = prodEl.querySelectorAll(".gallery__dots span");
+  const readSel = () => {
+    const sel = {};
+    (it.options || []).forEach((o) => { sel[o.key] = prodEl.querySelector(`input[name="p-${o.key}"]:checked`).value; });
+    if (it.text) { const v = $("[data-text]", prodEl).value.trim(); if (v) sel[it.text.key] = v; }
+    return sel;
+  };
+  const update = (fromChange) => {
+    const sel = readSel(); const p = priceOf(it, sel);
+    $("[data-unit]", prodEl).textContent = p == null ? "Valor a consultar" : brl(p);
+    $("[data-sum]", prodEl).textContent = p == null ? "" : brl(p * qty);
+    $("[data-qty]", prodEl).textContent = qty;
+    if (fromChange && it.photoBy) {
+      const idx = it.photoBy.map[sel[it.photoBy.key]];
+      if (idx != null) track.scrollTo({ left: track.clientWidth * idx, behavior: "smooth" });
+    }
+  };
+  prodEl.onchange = () => update(true);
+  prodEl.onclick = (e) => {
+    const q = e.target.closest("[data-q]");
+    if (q) { qty = Math.max(1, Math.min(50, qty + Number(q.dataset.q))); update(); }
+    if (e.target.closest("[data-close]")) closeProduct();
+    if (e.target.closest("[data-add]")) {
+      if (navigator.vibrate) navigator.vibrate(8);
+      addToCart(it, readSel(), qty);
+      closeProduct();
+    }
+  };
+  track.addEventListener("scroll", () => {
+    const i = Math.round(track.scrollLeft / track.clientWidth);
+    dotEls.forEach((d, j) => d.classList.toggle("on", i === j));
+  }, { passive: true });
+  update();
+  prodEl.classList.add("open"); prodEl.setAttribute("aria-hidden", "false");
+  prodScrim.classList.add("open"); document.body.style.overflow = "hidden";
+  requestAnimationFrame(() => $("[data-close]", prodEl).focus({ preventScroll: true }));
+}
+function closeProduct() {
+  if (!prodEl.classList.contains("open")) return;
+  prodEl.classList.remove("open"); prodEl.setAttribute("aria-hidden", "true");
+  prodScrim.classList.remove("open");
+  if (!cartEl.classList.contains("open")) document.body.style.overflow = "";
+  if (prodOpener) prodOpener.focus({ preventScroll: true });
+}
+prodScrim.addEventListener("click", closeProduct);
+
+/* ---------- SACOLA ---------- */
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem("leo-cart") || "[]").filter((l) => ITEMS[l.id]); } catch (_) { cart = []; }
+const save = () => { try { localStorage.setItem("leo-cart", JSON.stringify(cart)); } catch (_) {} };
+
+function optsText(it, sel) {
+  const parts = (it.options || []).map((o) => sel[o.key]);
+  if (it.text && sel[it.text.key]) parts.push(`Tema: ${sel[it.text.key]}`);
+  return parts.join(" · ");
+}
+function addToCart(it, sel, qty) {
+  const key = it.id + "|" + JSON.stringify(sel);
+  const ex = cart.find((l) => l.key === key);
+  if (ex) ex.qty += qty; else cart.push({ key, id: it.id, sel, qty });
+  save(); renderCart();
+  toast(`${it.name} adicionado à sacola`);
+  const bar = $("#cartbar"); bar.classList.remove("bump"); void bar.offsetWidth; bar.classList.add("bump");
+}
+function totals() {
+  let total = 0, consult = 0, count = 0;
+  cart.forEach((l) => {
+    const p = priceOf(ITEMS[l.id], l.sel); count += l.qty;
+    if (p == null) consult += l.qty; else total += p * l.qty;
+  });
+  return { total, consult, count };
+}
+function renderCart() {
+  const { total, consult, count } = totals();
+  $("#cartbar").classList.toggle("show", count > 0);
+  $("#cartbarTotal").textContent = brl(total) + (consult ? " +" : "");
+  $("#cartbarCount").textContent = count;
+  document.querySelectorAll("[data-qty-of]").forEach((el) => {
+    const n = cart.filter((l) => l.id === el.dataset.qtyOf).reduce((a, l) => a + l.qty, 0);
+    el.textContent = n; el.classList.toggle("show", n > 0);
+  });
+  $("#lines").innerHTML = cart.length ? cart.map((l, i) => {
+    const it = ITEMS[l.id]; const p = priceOf(it, l.sel); const o = optsText(it, l.sel);
+    const ph = it.photoBy ? (it.photoBy.map[l.sel[it.photoBy.key]] ?? 0) : 0;
+    return `<li class="line">
+      <img src="${IMG(it.photos[ph])}" alt="">
+      <div>
+        <p class="line__name">${esc(it.name)}</p>
+        ${o ? `<p class="line__opts">${esc(o)}</p>` : ""}
+        <div class="line__price">${p == null ? "Valor a consultar" : brl(p * l.qty)}</div>
+      </div>
+      <div class="stepper"><button type="button" data-l="${i}" data-d="-1" aria-label="Diminuir">−</button><output>${l.qty}</output><button type="button" data-l="${i}" data-d="1" aria-label="Aumentar">+</button></div>
+    </li>`;
+  }).join("") : `<li class="empty"><b>Sua sacola está vazia</b>Toque num produto do cardápio para adicionar.</li>`;
+  $("#totals").innerHTML = !cart.length ? "" :
+    (total > 0 ? `<div class="big"><span>Total</span><span>${brl(total)}</span></div>` : "") +
+    (consult ? `<small>Os valores ${total > 0 ? "dos itens a consultar " : ""}são confirmados pela Léo no WhatsApp.</small>` : "");
+  $("#form").hidden = !cart.length;
+  $("#cartFoot").hidden = !cart.length;
+}
+$("#lines").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-l]"); if (!b) return;
+  const l = cart[+b.dataset.l]; l.qty += +b.dataset.d;
+  if (l.qty <= 0) cart.splice(+b.dataset.l, 1);
+  save(); renderCart();
+});
+
+const cartEl = $("#cart"), cartScrim = $("#cartScrim");
+function openCart(open) {
+  if (desktop.matches) { if (open) $("#fNome").focus(); return; }
+  cartEl.classList.toggle("open", open); cartScrim.classList.toggle("open", open);
+  cartEl.setAttribute("aria-modal", String(open));
+  document.body.style.overflow = open ? "hidden" : "";
+  if (open) $("#closeCart").focus({ preventScroll: true });
+}
+$("#cartbar").addEventListener("click", () => openCart(true));
+$("#closeCart").addEventListener("click", () => openCart(false));
+cartScrim.addEventListener("click", () => openCart(false));
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  if (prodEl.classList.contains("open")) closeProduct(); else openCart(false);
+});
+/* arrastar pra baixo pela alça fecha a sacola / o produto (celular) */
+[[cartEl, () => openCart(false)], [prodEl, closeProduct]].forEach(([el, close]) => {
+  let y0 = null, dy = 0;
+  el.addEventListener("touchstart", (e) => {
+    const body = $(".panel__body", el);
+    if (body && body.scrollTop > 0 && !e.target.closest(".panel__grab, .panel__head")) return;
+    y0 = e.touches[0].clientY; dy = 0;
+  }, { passive: true });
+  el.addEventListener("touchmove", (e) => {
+    if (y0 == null || desktop.matches) return;
+    dy = Math.max(0, e.touches[0].clientY - y0);
+    if (dy > 6) { el.style.transition = "none"; el.style.transform = `translateY(${dy}px)`; }
+  }, { passive: true });
+  el.addEventListener("touchend", () => {
+    if (y0 == null) return; y0 = null;
+    el.style.transition = ""; el.style.transform = "";
+    if (dy > 110) close();
+  });
+});
+
+/* ---------- FORMULÁRIO ---------- */
+const form = $("#form");
+const receber = () => form.querySelector('input[name="receber"]:checked').value;
+form.addEventListener("change", () => { $("#wrapEndereco").hidden = receber() !== "Entrega"; });
+(function () {
+  const t = new Date(); t.setMinutes(t.getMinutes() - t.getTimezoneOffset());
+  $("#fData").min = t.toISOString().slice(0, 10);
+})();
+const fmtDate = (iso) => { const [y, m, d] = iso.split("-"); return `${d}/${m}/${y}`; };
+
+function buildMessage(f) {
+  const { total, consult } = totals();
+  const L = ["Olá, Léo! Quero fazer um pedido:", ""];
+  cart.forEach((l) => {
+    const it = ITEMS[l.id]; const p = priceOf(it, l.sel); const o = optsText(it, l.sel);
+    L.push(`• ${l.qty}x *${it.name}*` + (o ? ` (${o})` : "") + (p == null ? "" : ` — ${brl(p * l.qty)}`));
+  });
+  L.push("");
+  if (total > 0) L.push(`*Total:* ${brl(total)}` + (consult ? " + itens a consultar" : ""));
+  if (consult) L.push("Pode me passar os valores?");
+  L.push("");
+  L.push(`*Nome:* ${f.nome}`);
+  L.push(`*Recebimento:* ${f.receber}`);
+  if (f.receber === "Entrega") L.push(`*Endereço:* ${f.endereco}`);
+  L.push(`*Data:* ${fmtDate(f.data)}` + (f.hora ? ` às ${f.hora}` : ""));
+  if (f.obs) L.push(`*Observações:* ${f.obs}`);
+  return L.join("\n");
+}
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const f = { nome: $("#fNome").value.trim(), receber: receber(), endereco: $("#fEndereco").value.trim(), data: $("#fData").value, hora: $("#fHora").value, obs: $("#fObs").value.trim() };
+  const err = $("#err");
+  if (!cart.length) return (err.textContent = "Adicione pelo menos um item.");
+  if (!f.nome) { $("#fNome").focus(); return (err.textContent = "Informe seu nome."); }
+  if (f.receber === "Entrega" && !f.endereco) { $("#fEndereco").focus(); return (err.textContent = "Informe o endereço de entrega."); }
+  if (!f.data) { $("#fData").focus(); return (err.textContent = "Escolha a data."); }
+  err.textContent = "";
+  window.open(`https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(buildMessage(f))}`, "_blank", "noopener");
+});
+
+/* ---------- ABA ATIVA ---------- */
+function bindTabs() {
+  const links = [...document.querySelectorAll("#tabs a")], bar = $("#tabs");
+  const io = new IntersectionObserver((ents) => ents.forEach((en) => {
+    if (!en.isIntersecting) return;
+    links.forEach((a) => a.classList.toggle("is-active", a.dataset.sec === en.target.id));
+    const act = links.find((a) => a.dataset.sec === en.target.id);
+    if (act) bar.scrollTo({ left: act.offsetLeft - 16, behavior: "smooth" });
+  }), { rootMargin: "-30% 0px -60% 0px" });
+  MENU.forEach((s) => io.observe(document.getElementById(s.id)));
+  links[0].classList.add("is-active");
+}
+
+let toastT;
+function toast(msg) {
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 1800);
+}
+
+renderMenu();
+renderCart();
+bindTabs();
+</script>
+</body>
+</html>
